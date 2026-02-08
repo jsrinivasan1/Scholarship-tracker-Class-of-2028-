@@ -704,259 +704,146 @@ a { color: var(--info); }
 <script>
 // ===== SCHOLARSHIP DATABASE =====
 const DEFAULT_SCHOLARSHIPS = [
-  {
-    id: "nm", name: "National Merit Scholarship", sponsor: "National Merit Scholarship Corp.",
-    amount: 2500, deadline: "2027-10-15", category: "national",
-    eligibility: "PSAT/NMSQT semifinalist (typically 1400+ in VA). Must be a U.S. citizen or permanent resident.",
-    url: "https://www.nationalmerit.org", renewable: "No", minGPA: 3.5, minSAT: 0, minPSAT: 1400,
-    requiresResident: false
-  },
-  {
-    id: "nm-corp", name: "National Merit Corporate Scholarship", sponsor: "Corporate Sponsors via NMSC",
-    amount: 10000, deadline: "2027-10-15", category: "national",
-    eligibility: "National Merit Finalist. Awards vary by corporate sponsor. Typically $2,500-$10,000.",
-    url: "https://www.nationalmerit.org", renewable: "Yes", minGPA: 3.5, minSAT: 0, minPSAT: 1400,
-    requiresResident: false
-  },
-  {
-    id: "coca-cola", name: "Coca-Cola Scholars Program", sponsor: "Coca-Cola Scholars Foundation",
-    amount: 20000, deadline: "2027-10-31", category: "national",
-    eligibility: "3.0+ GPA. Strong leadership & community service. U.S. citizen. Current high school senior.",
-    url: "https://www.coca-colascholarsfoundation.org", renewable: "No", minGPA: 3.0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "elks", name: "Elks Most Valuable Student", sponsor: "Elks National Foundation",
-    amount: 50000, deadline: "2027-11-05", category: "national",
-    eligibility: "U.S. citizen. Top awards up to $50,000. Judged on scholarship, leadership, financial need.",
-    url: "https://www.elks.org/scholars", renewable: "Yes", minGPA: 3.0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "qb-match", name: "QuestBridge National College Match", sponsor: "QuestBridge",
-    amount: 200000, deadline: "2027-09-26", category: "national",
-    eligibility: "Low-income, high-achieving students. Full 4-year scholarship to partner colleges. Strong academics required.",
-    url: "https://www.questbridge.org", renewable: "Yes", minGPA: 3.5, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "gates", name: "Gates Scholarship", sponsor: "Bill & Melinda Gates Foundation",
-    amount: 200000, deadline: "2027-09-15", category: "national",
-    eligibility: "Pell-eligible minority student. 3.3+ GPA. Strong leadership. Full cost of attendance.",
-    url: "https://www.thegatesscholarship.org", renewable: "Yes", minGPA: 3.3, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "cameron", name: "Cameron Impact Scholarship", sponsor: "Bryan Cameron Education Foundation",
-    amount: 200000, deadline: "2027-09-14", category: "national",
-    eligibility: "1500+ SAT or 34+ ACT. Strong leadership and community involvement. Full tuition 4 years.",
-    url: "https://www.cameronimpactscholarship.org", renewable: "Yes", minGPA: 3.7, minSAT: 1500,
-    requiresResident: false
-  },
-  {
-    id: "horatio", name: "Horatio Alger Scholarship", sponsor: "Horatio Alger Association",
-    amount: 25000, deadline: "2027-10-25", category: "national",
-    eligibility: "Critical financial need. 2.0+ GPA. Demonstrates integrity and perseverance over adversity.",
-    url: "https://scholars.horatioalger.org", renewable: "No", minGPA: 2.0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "davidson", name: "Davidson Fellows Scholarship", sponsor: "Davidson Institute",
-    amount: 50000, deadline: "2028-02-14", category: "national",
-    eligibility: "Students 18 or under. Significant project in STEM, literature, music, philosophy. Awards $10K-$50K.",
-    url: "https://www.davidsongifted.org/fellows", renewable: "No", minGPA: 0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "regeneron", name: "Regeneron Science Talent Search", sponsor: "Regeneron / Society for Science",
-    amount: 250000, deadline: "2027-11-13", category: "stem",
-    eligibility: "Original STEM research project. Top award $250K. Must be a high school senior.",
-    url: "https://www.societyforscience.org/regeneron-sts", renewable: "No", minGPA: 0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "siemens", name: "Amazon Future Engineer Scholarship", sponsor: "Amazon",
-    amount: 40000, deadline: "2028-01-20", category: "stem",
-    eligibility: "Interest in computer science. Plan to major in CS or related field. Financial need considered. $10K/year for 4 years.",
-    url: "https://www.amazonfutureengineer.com", renewable: "Yes", minGPA: 3.0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "buick", name: "Buick Achievers Scholarship", sponsor: "General Motors",
-    amount: 100000, deadline: "2028-02-28", category: "stem",
-    eligibility: "STEM major interest. Demonstrates leadership, community service, and financial need. $25K/yr renewable.",
-    url: "https://www.buickachievers.com", renewable: "Yes", minGPA: 3.0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "goldwater", name: "Barry Goldwater Scholarship", sponsor: "Goldwater Foundation",
-    amount: 7500, deadline: "2028-01-26", category: "stem",
-    eligibility: "STEM sophomores/juniors. Nominated by university. Intent to pursue STEM research career. $7,500/yr.",
-    url: "https://goldwaterscholarship.gov", renewable: "Yes", minGPA: 3.5, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "jkcf", name: "Jack Kent Cooke Foundation College Scholarship", sponsor: "Jack Kent Cooke Foundation",
-    amount: 55000, deadline: "2027-11-14", category: "national",
-    eligibility: "High-achieving students with financial need. Up to $55K/yr. 3.5+ GPA. Unweighted.",
-    url: "https://www.jkcf.org/our-scholarships", renewable: "Yes", minGPA: 3.5, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "axa", name: "AES Engineering Scholarship", sponsor: "AES Corporation",
-    amount: 500, deadline: "2027-10-07", category: "stem",
-    eligibility: "Enrolled or plan to enroll in engineering program. Essay-based. Open to all students.",
-    url: "https://www.aesengineers.com/scholarships", renewable: "No", minGPA: 0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "prudential", name: "Prudential Spirit of Community Awards", sponsor: "Prudential Financial",
-    amount: 5000, deadline: "2027-11-08", category: "service",
-    eligibility: "Outstanding community service. Grades 5-12. State and national level awards.",
-    url: "https://spirit.prudential.com", renewable: "No", minGPA: 0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "doodle", name: "Doodle for Google Scholarship", sponsor: "Google",
-    amount: 30000, deadline: "2028-03-04", category: "national",
-    eligibility: "Create a Google Doodle artwork. K-12 students. $30K scholarship + $50K tech grant to school.",
-    url: "https://doodles.google.com/d4g", renewable: "No", minGPA: 0, minSAT: 0,
-    requiresResident: false
-  },
-  // Virginia-specific
-  {
-    id: "vsgc", name: "VSGC STEM Scholarship", sponsor: "Virginia Space Grant Consortium",
-    amount: 8000, deadline: "2028-02-07", category: "state",
-    eligibility: "Virginia resident. STEM major. 3.0+ GPA. Enrolled full-time at VA institution. Renewable.",
-    url: "https://vsgc.odu.edu", renewable: "Yes", minGPA: 3.0, minSAT: 0,
-    requiresResident: true
-  },
-  {
-    id: "va-dar", name: "Virginia DAR Scholarship", sponsor: "VA Daughters of the American Revolution",
-    amount: 1000, deadline: "2028-01-15", category: "state",
-    eligibility: "Virginia resident. Good academic record. Based on merit, patriotism, and service.",
-    url: "https://www.vadar.org", renewable: "No", minGPA: 3.0, minSAT: 0,
-    requiresResident: true
-  },
-  {
-    id: "schev", name: "Virginia Guaranteed Assistance Program", sponsor: "SCHEV (State Council of Higher Ed)",
-    amount: 12000, deadline: "2028-03-01", category: "state",
-    eligibility: "Virginia resident. Graduate from VA high school. 2.5+ GPA. Financial need. Must attend VA public institution.",
-    url: "https://www.schev.edu", renewable: "Yes", minGPA: 2.5, minSAT: 0,
-    requiresResident: true
-  },
-  {
-    id: "va-tech-pres", name: "Virginia Tech Presidential Scholarship", sponsor: "Virginia Tech",
-    amount: 25000, deadline: "2027-12-01", category: "university",
-    eligibility: "Auto-merit consideration with admission application. Top academics: ~1450+ SAT, 4.0+ GPA. Full tuition for in-state.",
-    url: "https://www.vt.edu/admissions/scholarships", renewable: "Yes", minGPA: 3.9, minSAT: 1400,
-    requiresResident: false
-  },
-  {
-    id: "uva-jeff", name: "UVA Jefferson Scholars Program", sponsor: "University of Virginia",
-    amount: 200000, deadline: "2027-11-01", category: "university",
-    eligibility: "Nomination by high school. Full cost of attendance. Exceptional leadership, scholarship, citizenship.",
-    url: "https://www.jeffersonscholars.org", renewable: "Yes", minGPA: 3.8, minSAT: 1450,
-    requiresResident: false
-  },
-  {
-    id: "uva-echols", name: "UVA Echols Scholars Program", sponsor: "University of Virginia",
-    amount: 0, deadline: "2028-01-05", category: "university",
-    eligibility: "No separate application. Top 5% of admitted students. Academic distinction. Priority registration, no area requirements.",
-    url: "https://college.as.virginia.edu/echols", renewable: "Yes", minGPA: 3.9, minSAT: 1480,
-    requiresResident: false
-  },
-  {
-    id: "wm-1693", name: "W&M 1693 Scholars Program", sponsor: "William & Mary",
-    amount: 200000, deadline: "2028-01-01", category: "university",
-    eligibility: "Full scholarship. Separate application by W&M deadline. Top academics and leadership.",
-    url: "https://www.wm.edu/admission/scholarships", renewable: "Yes", minGPA: 3.9, minSAT: 1480,
-    requiresResident: false
-  },
-  {
-    id: "jmu-merit", name: "JMU Centennial Scholars Award", sponsor: "James Madison University",
-    amount: 8000, deadline: "2028-01-15", category: "university",
-    eligibility: "Automatic consideration with application. 3.5+ GPA and 1200+ SAT. In-state and out-of-state awards.",
-    url: "https://www.jmu.edu/financialaid/scholarships", renewable: "Yes", minGPA: 3.5, minSAT: 1200,
-    requiresResident: false
-  },
-  {
-    id: "vcu-pres", name: "VCU Presidential Scholarship", sponsor: "Virginia Commonwealth University",
-    amount: 10000, deadline: "2028-02-01", category: "university",
-    eligibility: "3.5+ GPA. 1200+ SAT. Automatic consideration with admission. VA resident preferred.",
-    url: "https://www.vcu.edu/admissions/scholarships", renewable: "Yes", minGPA: 3.5, minSAT: 1200,
-    requiresResident: false
-  },
-  {
-    id: "gmu-pres", name: "George Mason Presidential Scholarship", sponsor: "George Mason University",
-    amount: 12000, deadline: "2028-02-01", category: "university",
-    eligibility: "Auto-merit with application. 3.7+ GPA, 1300+ SAT. $3K-$12K based on credentials.",
-    url: "https://www.gmu.edu/admissions/scholarships", renewable: "Yes", minGPA: 3.7, minSAT: 1300,
-    requiresResident: false
-  },
-  {
-    id: "liberty", name: "Liberty University Academic Scholarship", sponsor: "Liberty University",
-    amount: 16000, deadline: "2028-03-01", category: "university",
-    eligibility: "Auto-merit consideration. Based on GPA and test scores. Up to $16K/year.",
-    url: "https://www.liberty.edu/financial-aid/scholarships", renewable: "Yes", minGPA: 3.0, minSAT: 1100,
-    requiresResident: false
-  },
-  {
-    id: "odu-merit", name: "ODU Provost Scholarship", sponsor: "Old Dominion University",
-    amount: 6000, deadline: "2028-02-01", category: "university",
-    eligibility: "3.5+ GPA. 1200+ SAT. Automatic merit consideration with admission application.",
-    url: "https://www.odu.edu/admission/scholarships", renewable: "Yes", minGPA: 3.5, minSAT: 1200,
-    requiresResident: false
-  },
-  {
-    id: "radford", name: "Radford University Honors Academy Scholarship", sponsor: "Radford University",
-    amount: 5000, deadline: "2028-02-15", category: "university",
-    eligibility: "3.5+ GPA, 1150+ SAT. Acceptance to Honors Academy. VA residents and out-of-state.",
-    url: "https://www.radford.edu/content/admissions/scholarships", renewable: "Yes", minGPA: 3.5, minSAT: 1150,
-    requiresResident: false
-  },
-  {
-    id: "va-women", name: "Virginia BPW Foundation Scholarship", sponsor: "Virginia Business & Professional Women",
-    amount: 2500, deadline: "2028-04-01", category: "state",
-    eligibility: "Virginia resident. Pursuing education at VA institution. Financial need. Essay required.",
-    url: "https://www.bpwva.org", renewable: "No", minGPA: 2.5, minSAT: 0,
-    requiresResident: true
-  },
-  {
-    id: "va-sheriffs", name: "Virginia Sheriffs' Institute Scholarship", sponsor: "Virginia Sheriffs' Institute",
-    amount: 1000, deadline: "2028-05-01", category: "state",
-    eligibility: "Virginia resident. Criminal justice or related major preferred. 3.0+ GPA. Financial need.",
-    url: "https://vasheriffsinstitute.org", renewable: "Yes", minGPA: 3.0, minSAT: 0,
-    requiresResident: true
-  },
-  {
-    id: "garden-club", name: "Garden Club of Virginia Scholarship", sponsor: "Garden Club of Virginia",
-    amount: 4000, deadline: "2028-02-01", category: "state",
-    eligibility: "Virginia resident. Study in landscape architecture, horticulture, or related field at VA school.",
-    url: "https://www.gcvirginia.org", renewable: "Yes", minGPA: 3.0, minSAT: 0,
-    requiresResident: true
-  },
-  {
-    id: "ron-brown", name: "Ron Brown Scholar Program", sponsor: "CAP Charitable Foundation",
-    amount: 40000, deadline: "2028-01-09", category: "national",
-    eligibility: "African American. Excellent academically. Community service. Leadership. $10K/yr for 4 years.",
-    url: "https://www.ronbrown.org", renewable: "Yes", minGPA: 3.0, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "dell", name: "Dell Scholars Program", sponsor: "Michael & Susan Dell Foundation",
-    amount: 20000, deadline: "2027-12-01", category: "national",
-    eligibility: "Pell-eligible. 2.4+ GPA. Demonstrates grit and ambition. Includes laptop and textbook credit.",
-    url: "https://www.dellscholars.org", renewable: "No", minGPA: 2.4, minSAT: 0,
-    requiresResident: false
-  },
-  {
-    id: "stamp", name: "Stamps Scholarship", sponsor: "Stamps Family Charitable Foundation",
-    amount: 200000, deadline: "2028-01-15", category: "national",
-    eligibility: "Nominated by partner universities. Full cost of attendance + enrichment fund. Varies by school.",
-    url: "https://www.stampsfoundation.org", renewable: "Yes", minGPA: 3.8, minSAT: 1450,
-    requiresResident: false
-  }
+  {"id": "national-merit-2500", "name": "National Merit $2,500 Scholarship", "sponsor": "National Merit Scholarship Corp.", "amount": 2500, "deadline": "2027-10-15", "category": "national", "eligibility": "PSAT/NMSQT semifinalist; U.S. citizen or permanent resident.", "url": "https://www.nationalmerit.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "national-merit-corporate", "name": "National Merit Corporate-Sponsored Scholarship", "sponsor": "Corporate sponsors via NMSC", "amount": 10000, "deadline": "2027-10-15", "category": "national", "eligibility": "National Merit Finalist; corporate sponsor employee connection may apply.", "url": "https://www.nationalmerit.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "coca-cola-scholars", "name": "Coca-Cola Scholars Program", "sponsor": "Coca-Cola Scholars Foundation", "amount": 20000, "deadline": "2027-10-31", "category": "service", "eligibility": "3.0+ GPA; strong leadership and community service; U.S. citizen; current senior.", "url": "https://www.coca-colascholarsfoundation.org/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "elks-mvs", "name": "Elks Most Valuable Student", "sponsor": "Elks National Foundation", "amount": 50000, "deadline": "2027-11-05", "category": "service", "eligibility": "U.S. citizen; judged on scholarship, leadership, financial need (but merit-primary).", "url": "https://www.elks.org/scholars/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "cameron-impact", "name": "Cameron Impact Scholarship", "sponsor": "Bryan Cameron Education Foundation", "amount": 200000, "deadline": "2027-09-14", "category": "service", "eligibility": "1500+ SAT or 34+ ACT; strong leadership and community involvement; full tuition 4 years.", "url": "https://www.cameronimpactscholarship.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 1500, "requiresResident": false},
+  {"id": "stamps-scholarship", "name": "Stamps Scholarship", "sponsor": "Stamps Family Charitable Foundation", "amount": 200000, "deadline": "2028-01-15", "category": "national", "eligibility": "Nominated by partner universities; full cost of attendance + enrichment fund; varies by school.", "url": "https://www.stampsfoundation.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "jack-kent-cooke", "name": "Jack Kent Cooke College Scholarship", "sponsor": "Jack Kent Cooke Foundation", "amount": 55000, "deadline": "2027-11-14", "category": "national", "eligibility": "High-achieving; 3.5+ GPA; financial need (merit + need hybrid). Up to $55K/year.", "url": "https://www.jkcf.org/our-scholarships/", "renewable": "Yes", "minGPA": 3.5, "minSAT": 0, "requiresResident": false},
+  {"id": "davidson-fellows", "name": "Davidson Fellows Scholarship", "sponsor": "Davidson Institute", "amount": 50000, "deadline": "2028-02-14", "category": "stem", "eligibility": "Students 18 or under; significant STEM, literature, music, or philosophy project.", "url": "https://www.davidsongifted.org/fellows/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "regeneron-sts", "name": "Regeneron Science Talent Search", "sponsor": "Regeneron / Society for Science", "amount": 250000, "deadline": "2027-11-13", "category": "stem", "eligibility": "Original STEM research project; high school senior; top award $250K.", "url": "https://www.societyforscience.org/regeneron-sts/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "amazon-future-engineer", "name": "Amazon Future Engineer Scholarship", "sponsor": "Amazon", "amount": 40000, "deadline": "2028-01-20", "category": "stem", "eligibility": "Interest in computer science; plan to major CS or related; $10K/year for 4 years.", "url": "https://www.amazonfutureengineer.com/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "buick-achievers", "name": "Buick Achievers Scholarship", "sponsor": "General Motors", "amount": 100000, "deadline": "2028-02-28", "category": "stem", "eligibility": "STEM major interest; demonstrates leadership and community service; $25K/yr renewable.", "url": "https://www.buickachievers.com/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "prudential-spirit", "name": "Prudential Spirit of Community Awards", "sponsor": "Prudential Financial", "amount": 5000, "deadline": "2027-11-08", "category": "service", "eligibility": "Outstanding community service; grades 5-12; state and national awards.", "url": "https://spirit.prudential.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "doodle-for-google", "name": "Doodle for Google", "sponsor": "Google", "amount": 30000, "deadline": "2028-03-04", "category": "essay", "eligibility": "Create a Google Doodle artwork; K-12; $30K scholarship + tech grant to school.", "url": "https://doodles.google.com/d4g/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ron-brown-scholar", "name": "Ron Brown Scholar Program", "sponsor": "CAP Charitable Foundation", "amount": 40000, "deadline": "2028-01-09", "category": "service", "eligibility": "African American; excellent academics; community service; leadership; $10K/yr for 4 years.", "url": "https://www.ronbrown.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "aes-engineering", "name": "AES Engineering Scholarship", "sponsor": "AES Corporation", "amount": 500, "deadline": "2027-10-07", "category": "stem", "eligibility": "Plan to enroll in engineering program; essay-based; open to all.", "url": "https://www.aesengineers.com/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "horatio-alger", "name": "Horatio Alger Scholarship", "sponsor": "Horatio Alger Association", "amount": 25000, "deadline": "2027-10-25", "category": "service", "eligibility": "Demonstrated integrity and perseverance; 2.0+ GPA; critical financial need.", "url": "https://scholars.horatioalger.org/", "renewable": "No", "minGPA": 2.0, "minSAT": 0, "requiresResident": false},
+  {"id": "scholastic-art-writing", "name": "Scholastic Art & Writing Awards", "sponsor": "Alliance for Young Artists & Writers", "amount": 10000, "deadline": "2027-12-01", "category": "essay", "eligibility": "Submit original art or writing; grades 7-12; regional and national recognition + scholarships.", "url": "https://www.artandwriting.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "siemens-comp-science", "name": "Siemens Competition (replaced by Regeneron ISEF feeder)", "sponsor": "Society for Science", "amount": 75000, "deadline": "2027-11-15", "category": "stem", "eligibility": "Compete at regional science fair \u2192 qualify for ISEF; awards up to $75K.", "url": "https://www.societyforscience.org/isef/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "us-presidential-scholars", "name": "U.S. Presidential Scholars Program", "sponsor": "U.S. Department of Education", "amount": 0, "deadline": "2028-01-15", "category": "essay", "eligibility": "Top SAT/ACT or artistic achievement; nominated by College Board or Chief State School Officer. Prestigious recognition.", "url": "https://www2.ed.gov/programs/psp/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "jfk-profiles-courage", "name": "JFK Profile in Courage Essay Contest", "sponsor": "John F. Kennedy Library Foundation", "amount": 10000, "deadline": "2028-01-12", "category": "essay", "eligibility": "Essay on political courage; U.S. high school student grades 9-12; first place $10K.", "url": "https://www.jfklibrary.org/learn/education/profile-in-courage-essay-contest", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "nhs-scholarship", "name": "National Honor Society Scholarship", "sponsor": "National Honor Society", "amount": 25000, "deadline": "2027-11-30", "category": "service", "eligibility": "NHS member; strong academics, service, leadership, character.", "url": "https://www.nhs.us/students/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "voice-of-democracy", "name": "VFW Voice of Democracy", "sponsor": "Veterans of Foreign Wars", "amount": 30000, "deadline": "2027-10-31", "category": "essay", "eligibility": "Audio essay contest on patriotic theme; grades 9-12; national prize $30K.", "url": "https://www.vfw.org/community/youth-and-education/youth-scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "us-senate-youth", "name": "U.S. Senate Youth Program", "sponsor": "William Randolph Hearst Foundation", "amount": 10000, "deadline": "2027-09-19", "category": "national", "eligibility": "Elected student officers; strong interest in government; $10K scholarship + Washington Week.", "url": "https://ussenateyouth.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "dept-of-defense-smart", "name": "DoD SMART Scholarship", "sponsor": "U.S. Department of Defense", "amount": 200000, "deadline": "2027-12-01", "category": "stem", "eligibility": "STEM majors; full tuition + stipend; service commitment to DoD after graduation.", "url": "https://www.smartscholarship.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "goldwater-scholarship", "name": "Barry Goldwater Scholarship", "sponsor": "Goldwater Foundation", "amount": 7500, "deadline": "2028-01-26", "category": "stem", "eligibility": "STEM sophomores/juniors (college level); university nomination; research career intent. Note: applies to college freshmen/sophomores.", "url": "https://goldwaterscholarship.gov/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "vsgc-stem", "name": "VSGC STEM Scholarship", "sponsor": "Virginia Space Grant Consortium", "amount": 8000, "deadline": "2028-02-07", "category": "state", "eligibility": "Virginia resident; STEM major; 3.0+ GPA; enrolled full-time at VA institution; renewable.", "url": "https://vsgc.odu.edu/", "renewable": "Yes", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-dar", "name": "Virginia DAR Scholarship", "sponsor": "Virginia Daughters of the American Revolution", "amount": 1000, "deadline": "2028-01-15", "category": "state", "eligibility": "Virginia resident; good academic record; merit, patriotism, and service.", "url": "https://www.vadar.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-bpw", "name": "Virginia BPW Foundation Scholarship", "sponsor": "Virginia Business & Professional Women", "amount": 2500, "deadline": "2028-04-01", "category": "state", "eligibility": "Virginia resident pursuing education at VA institution; essay required.", "url": "https://www.bpwva.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-sheriffs", "name": "Virginia Sheriffs' Institute Scholarship", "sponsor": "Virginia Sheriffs' Institute", "amount": 1000, "deadline": "2028-05-01", "category": "state", "eligibility": "Virginia resident; criminal justice or related major preferred; 3.0+ GPA.", "url": "https://vasheriffsinstitute.org/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "garden-club-va", "name": "Garden Club of Virginia Scholarship", "sponsor": "Garden Club of Virginia", "amount": 4000, "deadline": "2028-02-01", "category": "state", "eligibility": "Virginia resident; study landscape architecture, horticulture, or related field at VA school.", "url": "https://www.gcvirginia.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-tech-presidential", "name": "Virginia Tech Presidential Scholarship", "sponsor": "Virginia Tech", "amount": 25000, "deadline": "2027-12-01", "category": "state", "eligibility": "Auto-merit with admission; top academics ~1400+ SAT, 4.0+ GPA; full in-state tuition for top tier.", "url": "https://www.vt.edu/admissions/scholarships.html", "renewable": "No", "minGPA": 4.0, "minSAT": 1400, "requiresResident": true},
+  {"id": "uva-jefferson-scholars", "name": "UVA Jefferson Scholars Program", "sponsor": "University of Virginia", "amount": 200000, "deadline": "2027-11-01", "category": "university", "eligibility": "Nomination by high school; full cost of attendance; exceptional leadership, scholarship, citizenship.", "url": "https://www.jeffersonscholars.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "uva-echols", "name": "UVA Echols Scholars Program", "sponsor": "University of Virginia", "amount": 0, "deadline": "2028-01-05", "category": "university", "eligibility": "No separate application; top ~5% of admitted students; priority registration, no area requirements. Prestige, not monetary.", "url": "https://college.as.virginia.edu/echols", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "wm-1693-scholars", "name": "W&M 1693 Scholars Program", "sponsor": "William & Mary", "amount": 200000, "deadline": "2028-01-01", "category": "university", "eligibility": "Full scholarship; separate application by W&M deadline; top academics and leadership.", "url": "https://www.wm.edu/admission/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "jmu-centennial", "name": "JMU Centennial Scholars Award", "sponsor": "James Madison University", "amount": 8000, "deadline": "2028-01-15", "category": "university", "eligibility": "Automatic with application; 3.5+ GPA and 1200+ SAT; in-state and out-of-state.", "url": "https://www.jmu.edu/financialaid/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1200, "requiresResident": true},
+  {"id": "vcu-presidential", "name": "VCU Presidential Scholarship", "sponsor": "Virginia Commonwealth University", "amount": 10000, "deadline": "2028-02-01", "category": "university", "eligibility": "3.5+ GPA, 1200+ SAT; automatic with admission; VA resident preferred.", "url": "https://www.vcu.edu/admissions/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1200, "requiresResident": true},
+  {"id": "gmu-presidential", "name": "George Mason Presidential Scholarship", "sponsor": "George Mason University", "amount": 12000, "deadline": "2028-02-01", "category": "state", "eligibility": "Auto-merit with application; 3.7+ GPA, 1300+ SAT; $3K-$12K based on credentials.", "url": "https://www.gmu.edu/admissions/scholarships/", "renewable": "No", "minGPA": 3.7, "minSAT": 1300, "requiresResident": true},
+  {"id": "liberty-academic", "name": "Liberty University Academic Scholarship", "sponsor": "Liberty University", "amount": 16000, "deadline": "2028-03-01", "category": "university", "eligibility": "Auto-merit; based on GPA and test scores; up to $16K/year.", "url": "https://www.liberty.edu/financial-aid/scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "odu-provost", "name": "ODU Provost Scholarship", "sponsor": "Old Dominion University", "amount": 6000, "deadline": "2028-02-01", "category": "university", "eligibility": "3.5+ GPA, 1200+ SAT; automatic merit with admission.", "url": "https://www.odu.edu/admission/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1200, "requiresResident": true},
+  {"id": "radford-honors", "name": "Radford University Honors Academy Scholarship", "sponsor": "Radford University", "amount": 5000, "deadline": "2028-02-15", "category": "university", "eligibility": "3.5+ GPA, 1150+ SAT; acceptance to Honors Academy.", "url": "https://www.radford.edu/content/admissions/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1150, "requiresResident": true},
+  {"id": "christopher-newport-pres", "name": "CNU Presidential Leadership Program", "sponsor": "Christopher Newport University", "amount": 24000, "deadline": "2027-12-01", "category": "university", "eligibility": "Top academics; separate leadership program application; includes study-abroad funds.", "url": "https://cnu.edu/admission/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "longwood-merit", "name": "Longwood University Merit Scholarship", "sponsor": "Longwood University", "amount": 8000, "deadline": "2028-01-15", "category": "university", "eligibility": "Automatic merit consideration with application; based on GPA and SAT.", "url": "https://www.longwood.edu/admissions/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "mary-washington-merit", "name": "UMW Eagle Award", "sponsor": "University of Mary Washington", "amount": 14000, "deadline": "2028-02-01", "category": "state", "eligibility": "Auto-merit with admission application; top tier based on GPA and test scores.", "url": "https://www.umw.edu/admissions/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "vmi-merit", "name": "VMI Institute Scholarship", "sponsor": "Virginia Military Institute", "amount": 20000, "deadline": "2028-02-01", "category": "university", "eligibility": "Academic merit + leadership; ROTC scholarships also available; separate from federal aid.", "url": "https://www.vmi.edu/admissions/financial-aid/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "fairfax-county-scholarship", "name": "Fairfax County Public Schools Scholarship Bulletin", "sponsor": "Various (via FCPS bulletin)", "amount": 10000, "deadline": "", "category": "state", "eligibility": "Aggregated local scholarships for FCPS seniors; dozens of individual awards. Check bulletin.", "url": "https://www.fcps.edu/resources/family-engagement/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "loudoun-education-foundation", "name": "Loudoun Education Foundation Scholarships", "sponsor": "Loudoun Education Foundation", "amount": 5000, "deadline": "2028-03-15", "category": "state", "eligibility": "Loudoun County seniors; merit-based; multiple specific awards available.", "url": "https://www.loudounteched.com/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "arlington-cf", "name": "Arlington Community Foundation Scholarships", "sponsor": "Arlington Community Foundation", "amount": 10000, "deadline": "2028-03-01", "category": "state", "eligibility": "Arlington County high school seniors; multiple named scholarships; merit and service.", "url": "https://www.arlcf.org/grants-scholarships/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "prince-william-cf", "name": "Prince William Community Foundation Scholarships", "sponsor": "Prince William Community Foundation", "amount": 3000, "deadline": "2028-03-15", "category": "state", "eligibility": "Prince William County seniors; merit-based awards; various sponsors.", "url": "https://www.pwcf.org/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "alexandria-scholarship-fund", "name": "Alexandria Scholarship Fund", "sponsor": "Alexandria Scholarship Fund", "amount": 6000, "deadline": "2028-03-15", "category": "state", "eligibility": "Alexandria City high school seniors; merit-based academic achievement and involvement.", "url": "https://www.alexscholarshipfund.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "virginia-529-scholarship", "name": "Virginia529 Invest in Education Scholarship", "sponsor": "Virginia529", "amount": 5000, "deadline": "2028-02-15", "category": "state", "eligibility": "Virginia resident; plan to attend VA college or university; essay-based merit award.", "url": "https://www.virginia529.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-tech-engineering-merit", "name": "Virginia Tech Engineering Dean's Scholarship", "sponsor": "Virginia Tech College of Engineering", "amount": 15000, "deadline": "2027-12-01", "category": "state", "eligibility": "Engineering applicants; auto-merit consideration; strong math/science background.", "url": "https://eng.vt.edu/admissions/scholarships.html", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "national-merit-college-sponsored", "name": "National Merit College-Sponsored Scholarship", "sponsor": "Individual colleges via NMSC", "amount": 80000, "deadline": "2027-10-15", "category": "national", "eligibility": "National Merit Finalist who lists a sponsoring college as first choice; award varies by college.", "url": "https://www.nationalmerit.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "daughters-of-cincinnati", "name": "Daughters of the Cincinnati Scholarship", "sponsor": "Daughters of the Cincinnati", "amount": 20000, "deadline": "2028-03-15", "category": "national", "eligibility": "Daughter of active-duty, retired, or deceased military officer; academic merit; renewable.", "url": "https://www.daughters1894.org/scholarship-program", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "american-legion-oratorical", "name": "American Legion Oratorical Contest", "sponsor": "The American Legion", "amount": 25000, "deadline": "2027-12-15", "category": "essay", "eligibility": "Constitutional speech contest; local \u2192 state \u2192 national; national winner $25K.", "url": "https://www.legion.org/oratorical", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "rotary-va", "name": "Local Rotary Club Scholarship (Virginia)", "sponsor": "Rotary International (local clubs)", "amount": 5000, "deadline": "2028-03-01", "category": "state", "eligibility": "Contact local Rotary club; merit + service based; varies by club.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "kiwanis-va", "name": "Local Kiwanis Club Scholarship (Virginia)", "sponsor": "Kiwanis International (local clubs)", "amount": 3000, "deadline": "2028-04-01", "category": "state", "eligibility": "Contact local Kiwanis club; merit and service; Key Club members may have preference.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "nsbe-scholarship", "name": "National Society of Black Engineers Scholarship", "sponsor": "NSBE", "amount": 10000, "deadline": "2027-12-01", "category": "stem", "eligibility": "African American student pursuing engineering; NSBE membership; merit-based.", "url": "https://www.nsbe.org/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "shpe-scholarship", "name": "SHPE Foundation Scholarship", "sponsor": "Society of Hispanic Professional Engineers", "amount": 5000, "deadline": "2028-01-31", "category": "stem", "eligibility": "Hispanic student pursuing STEM degree; 3.0+ GPA; SHPE membership.", "url": "https://www.shpe.org/students/scholarships", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "swetechfire-scholarship", "name": "SWE Scholarship (Society of Women Engineers)", "sponsor": "Society of Women Engineers", "amount": 10000, "deadline": "2028-02-15", "category": "stem", "eligibility": "Female student pursuing engineering/CS degree; merit-based; 3.0+ GPA.", "url": "https://scholarships.swe.org/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "young-arts", "name": "National YoungArts Foundation Award", "sponsor": "National YoungArts Foundation", "amount": 10000, "deadline": "2027-10-11", "category": "essay", "eligibility": "Ages 15-18; visual, literary, or performing arts; merit-based portfolio review.", "url": "https://www.youngarts.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ncwit-award", "name": "NCWIT Award for Aspirations in Computing", "sponsor": "National Center for Women & IT", "amount": 2500, "deadline": "2027-11-07", "category": "stem", "eligibility": "Female/non-binary students grades 9-12; interest in computing; regional and national awards.", "url": "https://www.aspirations.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "nfib-young-entrepreneur", "name": "NFIB Young Entrepreneur Awards", "sponsor": "National Federation of Independent Business", "amount": 12000, "deadline": "2027-12-18", "category": "national", "eligibility": "High school senior with entrepreneurial experience; started or run a business or created something innovative.", "url": "https://www.nfib.com/foundations/yea/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "tallo-scholarship", "name": "Tallo STEM Scholarship", "sponsor": "Tallo (formerly Raise.me)", "amount": 5000, "deadline": "2028-03-01", "category": "stem", "eligibility": "STEM interest; create a Tallo profile; merit/achievement-based selection.", "url": "https://www.tallo.com/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "collegeboard-opportunity", "name": "College Board Opportunity Scholarships", "sponsor": "College Board", "amount": 40000, "deadline": "2028-02-15", "category": "national", "eligibility": "Complete steps: build college list, practice for SAT, strengthen profile, apply, etc. Up to $40K.", "url": "https://opportunity.collegeboard.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "military-child-scholarship", "name": "Military Child Education Coalition Scholarship", "sponsor": "MCEC", "amount": 5000, "deadline": "2028-03-01", "category": "service", "eligibility": "Military-connected student; merit + leadership; must attend college/university.", "url": "https://www.militarychild.org/programs/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "tylenol-future-care", "name": "Tylenol Future Care Scholarship", "sponsor": "Tylenol/Johnson & Johnson", "amount": 10000, "deadline": "2028-01-15", "category": "stem", "eligibility": "Pursuing health-related career; strong academics; community involvement.", "url": "https://www.tylenol.com/scholarship", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "cooke-young-scholars", "name": "Jack Kent Cooke Young Scholars Program", "sponsor": "Jack Kent Cooke Foundation", "amount": 5000, "deadline": "2027-04-15", "category": "national", "eligibility": "High-achieving 7th graders (apply early); intensive 5-year program through high school.", "url": "https://www.jkcf.org/our-scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "daniels-scholarship", "name": "Daniels Scholarship", "sponsor": "Daniels Fund", "amount": 100000, "deadline": "2027-11-15", "category": "service", "eligibility": "Strong character, leadership, community service. Must attend school in CO, NM, UT, or WY.", "url": "https://www.danielsfund.org/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "burger-king-scholars", "name": "Burger King Scholars Program", "sponsor": "Burger King McLamore Foundation", "amount": 50000, "deadline": "2027-12-15", "category": "service", "eligibility": "2.5+ GPA; U.S./Canada resident; community involvement and work experience.", "url": "https://www.burgerkingscholarship.com/", "renewable": "No", "minGPA": 2.5, "minSAT": 0, "requiresResident": false},
+  {"id": "jackie-robinson", "name": "Jackie Robinson Foundation Scholarship", "sponsor": "Jackie Robinson Foundation", "amount": 30000, "deadline": "2028-02-01", "category": "service", "eligibility": "Minority student; SAT 1000+ or ACT 21+; leadership potential.", "url": "https://www.jackierobinson.org/apply/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "jefferson-award-students", "name": "Jefferson Award for Public Service - Students In Action", "sponsor": "Jefferson Awards Foundation", "amount": 5000, "deadline": "2028-03-01", "category": "service", "eligibility": "Students who have led service projects; national recognition and scholarship awards.", "url": "https://www.jeffersonawards.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "science-olympiad-scholarship", "name": "Science Olympiad National Tournament Awards", "sponsor": "Science Olympiad", "amount": 5000, "deadline": "2028-05-15", "category": "stem", "eligibility": "Compete at regional/state/national Science Olympiad; top performers receive scholarship awards.", "url": "https://scioly.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "intel-isef", "name": "ISEF (International Science and Engineering Fair) Awards", "sponsor": "Society for Science", "amount": 75000, "deadline": "2028-03-15", "category": "stem", "eligibility": "Qualify through regional science fair; compete at ISEF for scholarships up to $75K.", "url": "https://www.societyforscience.org/isef/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usabo-scholarship", "name": "USA Biology Olympiad (USABO) Awards", "sponsor": "Center for Excellence in Education", "amount": 5000, "deadline": "2028-02-01", "category": "stem", "eligibility": "Compete in USABO; top 20 attend training camp; team of 4 represents USA at IBO.", "url": "https://www.usabo-trc.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usaco-scholarship", "name": "USA Computing Olympiad (USACO) Recognition", "sponsor": "USACO", "amount": 0, "deadline": "2028-01-01", "category": "stem", "eligibility": "Competitive programming contest; Platinum/Gold divisions are prestigious credential.", "url": "https://usaco.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usamo-scholarship", "name": "USA Math Olympiad (AMC/AIME/USAMO) Awards", "sponsor": "Mathematical Association of America", "amount": 5000, "deadline": "2028-02-01", "category": "stem", "eligibility": "AMC 10/12 -> AIME -> USAMO pipeline; top scorers invited to MOP.", "url": "https://www.maa.org/math-competitions/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usapho-scholarship", "name": "USA Physics Olympiad (USAPhO) Awards", "sponsor": "American Association of Physics Teachers", "amount": 3000, "deadline": "2028-01-15", "category": "stem", "eligibility": "F=ma exam -> USAPhO -> US Physics Team selection.", "url": "https://www.aapt.org/physicsteam/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usnco-scholarship", "name": "USA Chemistry Olympiad (USNCO) Awards", "sponsor": "American Chemical Society", "amount": 3000, "deadline": "2028-03-01", "category": "stem", "eligibility": "Local section exam -> national exam -> study camp -> IChO team.", "url": "https://www.acs.org/education/students/highschool/olympiad.html", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "cyber-patriot", "name": "CyberPatriot Scholarship Awards", "sponsor": "Air & Space Forces Association", "amount": 4000, "deadline": "2027-10-01", "category": "stem", "eligibility": "National cybersecurity competition for high school teams.", "url": "https://www.uscyberpatriot.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "first-robotics-scholarship", "name": "FIRST Robotics Scholarship Awards", "sponsor": "FIRST", "amount": 80000, "deadline": "2028-04-01", "category": "stem", "eligibility": "FIRST Robotics participants eligible for 80+ scholarships from partner universities.", "url": "https://www.firstinspires.org/robotics/frc/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "mit-think-scholarship", "name": "MIT THINK Scholars Program", "sponsor": "MIT", "amount": 1000, "deadline": "2027-12-15", "category": "stem", "eligibility": "Propose a STEM research project; winners receive funding, mentorship, and MIT visit.", "url": "https://think.mit.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ayn-rand-anthem", "name": "Ayn Rand Essay Contest: Anthem", "sponsor": "Ayn Rand Institute", "amount": 2000, "deadline": "2028-03-28", "category": "essay", "eligibility": "Essay on Ayn Rand's Anthem; 8th-12th graders.", "url": "https://www.aynrand.org/students/essay-contests", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ayn-rand-fountainhead", "name": "Ayn Rand Essay Contest: The Fountainhead", "sponsor": "Ayn Rand Institute", "amount": 10000, "deadline": "2028-04-25", "category": "essay", "eligibility": "Essay on The Fountainhead; 11th-12th graders; first prize $10,000.", "url": "https://www.aynrand.org/students/essay-contests", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "signet-classics-essay", "name": "Signet Classics Student Scholarship Essay Contest", "sponsor": "Penguin Random House", "amount": 1000, "deadline": "2028-04-14", "category": "essay", "eligibility": "Essay on designated classic novel; juniors/seniors; five $1,000 awards.", "url": "https://www.penguinrandomhouse.com/signetclassics/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "dupont-essay", "name": "DuPont Challenge Science Essay Competition", "sponsor": "DuPont", "amount": 5000, "deadline": "2028-01-31", "category": "stem", "eligibility": "Essay on scientific discovery or innovation; grades 7-12; top prize $5,000.", "url": "https://thechallenge.dupont.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "veterans-united-scholarship", "name": "Veterans United Foundation Scholarship", "sponsor": "Veterans United Home Loans", "amount": 20000, "deadline": "2028-04-30", "category": "service", "eligibility": "Military-connected students; merit-based; essay on military service influence.", "url": "https://www.veteransunited.com/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "va-tech-honors", "name": "Virginia Tech Honors College Scholarship", "sponsor": "Virginia Tech", "amount": 10000, "deadline": "2027-12-01", "category": "university", "eligibility": "Top academics; Honors College admission; various named scholarships.", "url": "https://www.honors.vt.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-tech-calhoun", "name": "Virginia Tech Calhoun Discovery Program", "sponsor": "Virginia Tech", "amount": 20000, "deadline": "2028-01-15", "category": "state", "eligibility": "Honors enrichment with research focus; separate application; merit scholarship.", "url": "https://www.calhoun.vt.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "uva-college-merit", "name": "UVA College of Arts & Sciences Merit Scholarship", "sponsor": "University of Virginia", "amount": 15000, "deadline": "2028-01-05", "category": "university", "eligibility": "Various named merit scholarships; automatic consideration with admission.", "url": "https://college.as.virginia.edu/merit-scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gmu-honors", "name": "George Mason Honors College Scholarship", "sponsor": "George Mason University", "amount": 10000, "deadline": "2028-01-15", "category": "university", "eligibility": "Honors College applicants; top GPA/SAT; stackable with Presidential merit.", "url": "https://honors.gmu.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gmu-stem-accelerator", "name": "George Mason STEM Accelerator Scholarship", "sponsor": "George Mason University", "amount": 10000, "deadline": "2028-02-01", "category": "state", "eligibility": "STEM majors at Mason; merit-based; stackable with other Mason scholarships.", "url": "https://www.gmu.edu/admissions/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "jmu-honors", "name": "JMU Honors College Scholarship", "sponsor": "James Madison University", "amount": 6000, "deadline": "2028-01-15", "category": "university", "eligibility": "Honors College applicants; supplements Centennial award; separate application.", "url": "https://www.jmu.edu/honors/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "vcu-honors", "name": "VCU Honors College Scholarship", "sponsor": "Virginia Commonwealth University", "amount": 8000, "deadline": "2028-02-01", "category": "university", "eligibility": "Honors College admission; merit supplement to Presidential scholarship.", "url": "https://honors.vcu.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "hampden-sydney-merit", "name": "Hampden-Sydney College Merit Scholarship", "sponsor": "Hampden-Sydney College", "amount": 40000, "deadline": "2028-02-01", "category": "university", "eligibility": "Merit awards for admitted students; competitive academic profile; men's college.", "url": "https://www.hsc.edu/admission/financial-aid/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "sweet-briar-merit", "name": "Sweet Briar College Merit Scholarship", "sponsor": "Sweet Briar College", "amount": 32000, "deadline": "2028-02-01", "category": "university", "eligibility": "Merit awards up to full tuition; women's college in VA.", "url": "https://sbc.edu/admission/merit-scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "roanoke-college-merit", "name": "Roanoke College Merit Scholarship", "sponsor": "Roanoke College", "amount": 30000, "deadline": "2028-02-01", "category": "university", "eligibility": "Merit awards $15K-$30K/year; auto-consideration with admission; 3.0+ GPA.", "url": "https://www.roanoke.edu/admission/financial_aid/scholarships", "renewable": "Yes", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "lynchburg-merit", "name": "University of Lynchburg Merit Scholarship", "sponsor": "University of Lynchburg", "amount": 25000, "deadline": "2028-02-01", "category": "university", "eligibility": "Auto-merit with admission; based on GPA and test scores; up to $25K/year.", "url": "https://www.lynchburg.edu/admission/financial-aid/scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "shenandoah-merit", "name": "Shenandoah University Merit Scholarship", "sponsor": "Shenandoah University", "amount": 20000, "deadline": "2028-02-01", "category": "university", "eligibility": "Auto-merit with admission; 3.0+ GPA; Winchester VA campus.", "url": "https://www.su.edu/admissions/financial-aid/scholarships/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "richmond-merit", "name": "University of Richmond Richmond Scholars", "sponsor": "University of Richmond", "amount": 70000, "deadline": "2028-01-15", "category": "university", "eligibility": "Competitive merit scholarship; full or partial tuition; separate application.", "url": "https://www.richmond.edu/admission/financial-aid/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "washington-lee-johnson", "name": "W&L Johnson Scholarship", "sponsor": "Washington and Lee University", "amount": 200000, "deadline": "2027-12-01", "category": "university", "eligibility": "Full-ride merit scholarship; exceptional academics, leadership, character; interview.", "url": "https://www.wlu.edu/admission/financial-aid/scholarships/johnson-scholarship/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "fairfax-bar-assoc", "name": "Fairfax Bar Association Scholarship", "sponsor": "Fairfax Bar Association", "amount": 5000, "deadline": "2028-03-15", "category": "state", "eligibility": "Fairfax County senior; interest in law or public service.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "nova-parks-scholarship", "name": "NOVA Parks Scholarship", "sponsor": "Northern Virginia Regional Park Authority", "amount": 2500, "deadline": "2028-04-01", "category": "state", "eligibility": "NOVA resident; environmental science or parks/recreation interest.", "url": "https://www.novaparks.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "nvcc-pathway-scholarship", "name": "NOVA Community College Foundation Scholarship", "sponsor": "NOVA Community College Foundation", "amount": 5000, "deadline": "2028-04-01", "category": "university", "eligibility": "Planning to attend NOVA; merit-based; multiple named scholarships.", "url": "https://www.nvcc.edu/foundation/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "dulles-rotary", "name": "Dulles Area Rotary Club Scholarship", "sponsor": "Dulles South Rotary Club", "amount": 3000, "deadline": "2028-03-15", "category": "state", "eligibility": "Loudoun County senior; community service; academic achievement.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "tysons-chamber-scholarship", "name": "Tysons Regional Chamber of Commerce Scholarship", "sponsor": "Tysons Regional Chamber of Commerce", "amount": 2500, "deadline": "2028-04-01", "category": "state", "eligibility": "Fairfax County senior; interest in business or entrepreneurship.", "url": "https://tysonschamber.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "cfnova-scholarship", "name": "Community Foundation for Northern Virginia Scholarships", "sponsor": "Community Foundation for Northern Virginia", "amount": 5000, "deadline": "2028-03-15", "category": "state", "eligibility": "Northern Virginia resident; multiple named scholarships; merit and service.", "url": "https://www.cfnova.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gwcf-scholarship", "name": "Greater Washington Community Foundation Scholarship", "sponsor": "Greater Washington Community Foundation", "amount": 10000, "deadline": "2028-03-01", "category": "state", "eligibility": "DMV-area residents; multiple scholarship funds; varies by fund.", "url": "https://www.thecommunityfoundation.org/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "coolidge-scholarship", "name": "Coolidge Scholarship", "sponsor": "Calvin Coolidge Presidential Foundation", "amount": 200000, "deadline": "2028-01-20", "category": "national", "eligibility": "Full-ride to any accredited U.S. university; emphasis on public policy, economics, history.", "url": "https://coolidgescholars.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "optimist-oratorical", "name": "Optimist International Oratorical Contest", "sponsor": "Optimist International", "amount": 15000, "deadline": "2028-03-01", "category": "essay", "eligibility": "Speech contest; local -> regional -> national; theme announced annually; under age 18.", "url": "https://www.optimist.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "optimist-essay", "name": "Optimist International Essay Contest", "sponsor": "Optimist International", "amount": 5000, "deadline": "2028-02-15", "category": "essay", "eligibility": "Essay contest; under age 18; annual theme; local -> district -> national.", "url": "https://www.optimist.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "taco-bell-live-mas", "name": "Taco Bell Live Mas Scholarship", "sponsor": "Taco Bell Foundation", "amount": 25000, "deadline": "2028-01-10", "category": "essay", "eligibility": "Ages 16-26; passion-driven (no GPA or essay req); 2-minute video application.", "url": "https://www.tacobellfoundation.org/live-mas-scholarship/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "thiel-fellowship", "name": "Thiel Fellowship", "sponsor": "Thiel Foundation", "amount": 100000, "deadline": "2027-12-31", "category": "stem", "eligibility": "Under 23; $100K to pursue a startup or research project. Highly competitive.", "url": "https://thielfellowship.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "amazon-ai-scholarship", "name": "Amazon AI & ML Scholarship", "sponsor": "Amazon / Udacity", "amount": 5000, "deadline": "2028-03-15", "category": "stem", "eligibility": "Interest in AI/ML; underrepresented in tech; includes Udacity nanodegree + mentorship.", "url": "https://www.amazonfutureengineer.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "coca-cola-first-gen", "name": "Coca-Cola First Generation Scholarship", "sponsor": "Coca-Cola Scholars Foundation", "amount": 5000, "deadline": "2028-02-28", "category": "national", "eligibility": "First-generation college student; merit-based; strong extracurriculars.", "url": "https://www.coca-colascholarsfoundation.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "point-foundation", "name": "Point Foundation Scholarship", "sponsor": "Point Foundation", "amount": 28000, "deadline": "2028-01-28", "category": "service", "eligibility": "LGBTQ+ students; merit-based; strong academics and leadership; mentorship included.", "url": "https://pointfoundation.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "golden-door-scholars", "name": "Golden Door Scholars", "sponsor": "Golden Door Scholars", "amount": 30000, "deadline": "2028-01-31", "category": "national", "eligibility": "DACA or undocumented students; merit-based; strong academics and leadership.", "url": "https://www.goldendoorscholars.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "reagan-scholarship", "name": "Reagan Leadership Scholarship (GW University)", "sponsor": "George Washington University", "amount": 200000, "deadline": "2028-01-05", "category": "university", "eligibility": "Full-ride at GWU; exceptional leadership, academic achievement, community service.", "url": "https://www.gwu.edu/reagan-scholarship", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gwu-presidential-merit", "name": "GWU Presidential Academic Scholarship", "sponsor": "George Washington University", "amount": 35000, "deadline": "2028-01-05", "category": "state", "eligibility": "Auto-merit with admission; top academics; $10K-$35K/year.", "url": "https://financialaid.gwu.edu/scholarships", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "catholic-u-merit", "name": "Catholic University of America Merit Scholarship", "sponsor": "Catholic University of America", "amount": 35000, "deadline": "2028-01-15", "category": "university", "eligibility": "Auto-merit with admission; $15K-$35K/year; DC campus.", "url": "https://www.catholic.edu/admission/financial-aid/scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "american-u-merit", "name": "American University Merit Scholarship", "sponsor": "American University", "amount": 30000, "deadline": "2028-01-15", "category": "university", "eligibility": "Auto-merit with admission; competitive academic profile; DC campus.", "url": "https://www.american.edu/admissions/financial-aid/scholarships.cfm", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "howard-u-merit", "name": "Howard University Academic Merit Scholarship", "sponsor": "Howard University", "amount": 30000, "deadline": "2028-02-01", "category": "university", "eligibility": "Auto-merit with admission; 3.5+ GPA; DC HBCU.", "url": "https://www2.howard.edu/admission/scholarships", "renewable": "No", "minGPA": 3.5, "minSAT": 0, "requiresResident": true},
+  {"id": "umd-banneker-key", "name": "University of Maryland Banneker/Key Scholarship", "sponsor": "University of Maryland", "amount": 100000, "deadline": "2027-11-01", "category": "university", "eligibility": "UMD's top merit award; separate application; covers full cost of attendance for 4 years.", "url": "https://financialaid.umd.edu/types-aid/scholarships-and-grants", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "umd-merit", "name": "University of Maryland President's Scholarship", "sponsor": "University of Maryland", "amount": 12000, "deadline": "2028-01-20", "category": "university", "eligibility": "Auto-merit with admission; based on GPA and test scores; $4K-$12K/year.", "url": "https://financialaid.umd.edu/types-aid/scholarships-and-grants", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "key-club-scholarship", "name": "Key Club International Scholarship", "sponsor": "Kiwanis/Key Club International", "amount": 5000, "deadline": "2028-03-15", "category": "service", "eligibility": "Key Club member; strong service record; essay.", "url": "https://www.keyclub.org/resources/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "lions-club-scholarship", "name": "Lions Club Scholarship (Virginia)", "sponsor": "Lions Clubs International (local)", "amount": 3000, "deadline": "2028-04-01", "category": "state", "eligibility": "Contact local Lions Club; merit + service.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "eagle-scout-scholarship", "name": "NESA Eagle Scout Scholarship", "sponsor": "National Eagle Scout Association", "amount": 50000, "deadline": "2027-11-01", "category": "service", "eligibility": "Eagle Scout; strong academics and community service; NESA membership.", "url": "https://nesa.org/for-eagle-scouts/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "gold-award-scholarship", "name": "Girl Scout Gold Award Scholarship", "sponsor": "Girl Scouts of the USA", "amount": 10000, "deadline": "2028-02-01", "category": "service", "eligibility": "Gold Award recipient; various scholarships from partner organizations.", "url": "https://www.girlscouts.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "diamond-challenge", "name": "Diamond Challenge Entrepreneurship Competition", "sponsor": "University of Delaware", "amount": 10000, "deadline": "2028-01-17", "category": "national", "eligibility": "Teams pitch business or social venture; regional then national finals.", "url": "https://diamondchallenge.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "deca-scholarship", "name": "DECA Scholarship Awards", "sponsor": "DECA Inc.", "amount": 10000, "deadline": "2028-02-01", "category": "national", "eligibility": "DECA member; compete at ICDC; corporate-sponsored scholarships.", "url": "https://www.deca.org/high-school-programs/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "fbla-scholarship", "name": "FBLA Scholarship Awards", "sponsor": "FBLA-PBL", "amount": 5000, "deadline": "2028-02-01", "category": "national", "eligibility": "FBLA member; compete at NLC; various scholarship awards.", "url": "https://www.fbla.org/divisions/fbla/fbla-awards/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "hsf-scholarship", "name": "Hispanic Scholarship Fund", "sponsor": "Hispanic Scholarship Fund", "amount": 5000, "deadline": "2028-02-15", "category": "national", "eligibility": "Hispanic heritage; 3.0+ GPA; plan to enroll full-time in college; merit-based.", "url": "https://www.hsf.net/scholarship", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "asian-pacific-fund", "name": "Asian & Pacific Islander American Scholarship Fund", "sponsor": "APIASF", "amount": 20000, "deadline": "2028-01-14", "category": "service", "eligibility": "Asian/Pacific Islander American; 2.7+ GPA; merit + community involvement.", "url": "https://apiascholars.org/", "renewable": "No", "minGPA": 2.7, "minSAT": 0, "requiresResident": false},
+  {"id": "aises-scholarship", "name": "AISES Scholarship (American Indian Science & Engineering)", "sponsor": "AISES", "amount": 10000, "deadline": "2028-04-15", "category": "stem", "eligibility": "American Indian/Alaska Native; STEM major interest; 3.0+ GPA.", "url": "https://www.aises.org/students/scholarships", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "create-a-greeting-card", "name": "Create-A-Greeting-Card Scholarship", "sponsor": "The Gallery Collection", "amount": 10000, "deadline": "2028-03-01", "category": "essay", "eligibility": "Design a greeting card; U.S. high school/college student; first prize $10,000.", "url": "https://www.gallerycollection.com/greeting-cards-scholarship.htm", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "stuck-at-prom", "name": "Stuck at Prom Scholarship", "sponsor": "Duck Brand (ShurTech)", "amount": 10000, "deadline": "2028-05-31", "category": "essay", "eligibility": "Create prom attire from Duck Brand duct tape; most creative designs win.", "url": "https://stuckatprom.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "doe-stem-scholarship", "name": "Department of Energy STEM Scholarship", "sponsor": "U.S. Department of Energy", "amount": 50000, "deadline": "2028-01-15", "category": "stem", "eligibility": "STEM majors; various DOE lab internship and scholarship programs; U.S. citizen.", "url": "https://science.osti.gov/wdts", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "gl-scholarship", "name": "Generation Google Scholarship", "sponsor": "Google", "amount": 10000, "deadline": "2027-12-05", "category": "stem", "eligibility": "Underrepresented in tech; pursuing CS or related degree; strong academics.", "url": "https://buildyourfuture.withgoogle.com/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "microsoft-scholarship", "name": "Microsoft Scholarship Program", "sponsor": "Microsoft", "amount": 20000, "deadline": "2028-02-01", "category": "stem", "eligibility": "Pursuing CS, engineering, or related STEM degree; underrepresented in tech; merit-based.", "url": "https://www.microsoft.com/en-us/diversity/programs/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "lockheed-martin-vocatio", "name": "Lockheed Martin STEM Scholarship", "sponsor": "Lockheed Martin", "amount": 10000, "deadline": "2028-03-01", "category": "stem", "eligibility": "STEM major; U.S. citizen; 3.5+ GPA; interest in defense/aerospace.", "url": "https://www.lockheedmartin.com/en-us/who-we-are/communities/stem-education.html", "renewable": "No", "minGPA": 3.5, "minSAT": 0, "requiresResident": false},
+  {"id": "capture-the-flag", "name": "picoCTF / CMU Cybersecurity Scholarship", "sponsor": "Carnegie Mellon University", "amount": 5000, "deadline": "2028-03-31", "category": "stem", "eligibility": "Capture-the-flag cybersecurity competition; top performers receive scholarship recognition.", "url": "https://picoctf.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false}
 ];
 
 // ===== APP STATE =====
