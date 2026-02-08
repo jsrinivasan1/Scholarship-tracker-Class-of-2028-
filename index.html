@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merit Scholarship Tracker — Class of 2028</title>
+<style>
+:root {
+  --navy: #1b2a4a;
+  --navy-light: #2c3e6b;
+  --gold: #c5a24d;
+  --gold-light: #e8d48b;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-alt: #eef0f4;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+  --border: #d1d5db;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.12);
+  --transition: 0.2s ease;
+}
+[data-theme="dark"] {
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --gold: #eab308;
+  --gold-light: #facc15;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #283548;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.4);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; font-size: inherit; }
+.app { display: flex; min-height: 100vh; }
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform var(--transition);
+}
+.sidebar-header {
+  padding: 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+.sidebar-header h1 { font-size: 18px; color: var(--gold); margin-bottom: 2px; }
+.sidebar-header p { font-size: 12px; opacity: 0.7; }
+.sidebar-nav { flex: 1; padding: 12px 0; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px;
+  color: rgba(255,255,255,0.7);
+  background: none; border: none; width: 100%;
+  font-size: 14px; text-align: left;
+  transition: all var(--transition);
+}
+.nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.nav-item.active { background: rgba(255,255,255,0.12); color: var(--gold); border-left: 3px solid var(--gold); }
+.nav-item .icon { font-size: 18px; width: 24px; text-align: center; }
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.theme-toggle {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: none; color: rgba(255,255,255,0.7);
+  padding: 8px 12px; border-radius: var(--radius);
+  font-size: 13px; width: 100%;
+}
+.theme-toggle:hover { background: rgba(255,255,255,0.15); color: #fff; }
+/* Main content */
+.main { flex: 1; margin-left: 240px; padding: 24px; max-width: 1200px; }
+.main-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.main-header h2 { font-size: 24px; color: var(--navy-light); }
+[data-theme="dark"] .main-header h2 { color: var(--gold); }
+.page { display: none; }
+.page.active { display: block; }
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.card-title { font-size: 16px; font-weight: 600; }
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+  text-align: center;
+}
+.stat-value { font-size: 28px; font-weight: 700; color: var(--navy-light); }
+[data-theme="dark"] .stat-value { color: var(--gold); }
+.stat-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+/* Progress bar */
+.progress-bar {
+  height: 8px; background: var(--surface-alt);
+  border-radius: 4px; overflow: hidden; margin-top: 8px;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 4px; transition: width 0.4s ease;
+}
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: var(--radius);
+  font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  transition: all var(--transition);
+}
+.btn:hover { box-shadow: var(--shadow); }
+.btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn-primary:hover { background: var(--navy-light); }
+.btn-gold { background: var(--gold); color: #1a1a2e; border-color: var(--gold); font-weight: 600; }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-danger:hover { opacity: 0.9; }
+/* Form controls */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+.form-control {
+  width: 100%; padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+  font-size: 14px;
+  transition: border-color var(--transition);
+}
+.form-control:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(197,162,77,0.2); }
+textarea.form-control { resize: vertical; min-height: 60px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Scholarship list */
+.scholarship-grid { display: grid; gap: 16px; }
+.scholarship-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  transition: all var(--transition);
+  position: relative;
+}
+.scholarship-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+.scholarship-card .sch-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+.scholarship-card .sch-sponsor { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.scholarship-card .sch-details { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 12px;
+  font-size: 11px; font-weight: 600;
+}
+.tag-amount { background: #ecfdf5; color: #065f46; }
+[data-theme="dark"] .tag-amount { background: #064e3b; color: #6ee7b7; }
+.tag-deadline { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .tag-deadline { background: #78350f; color: #fcd34d; }
+.tag-category { background: #ede9fe; color: #5b21b6; }
+[data-theme="dark"] .tag-category { background: #4c1d95; color: #c4b5fd; }
+.tag-renewable { background: #dbeafe; color: #1e40af; }
+[data-theme="dark"] .tag-renewable { background: #1e3a5f; color: #93c5fd; }
+.tag-overdue { background: #fee2e2; color: #991b1b; }
+[data-theme="dark"] .tag-overdue { background: #7f1d1d; color: #fca5a5; }
+.tag-due-soon { background: #ffedd5; color: #9a3412; }
+[data-theme="dark"] .tag-due-soon { background: #7c2d12; color: #fdba74; }
+.tag-upcoming { background: #e0f2fe; color: #075985; }
+[data-theme="dark"] .tag-upcoming { background: #0c4a6e; color: #7dd3fc; }
+.tag-far { background: #f0fdf4; color: #166534; }
+[data-theme="dark"] .tag-far { background: #14532d; color: #86efac; }
+/* Eligibility indicators */
+.elig-yes { border-left: 4px solid var(--success); }
+.elig-partial { border-left: 4px solid var(--warning); }
+.elig-no { border-left: 4px solid var(--danger); opacity: 0.7; }
+.elig-badge {
+  position: absolute; top: 12px; right: 12px;
+  padding: 2px 8px; border-radius: 10px;
+  font-size: 11px; font-weight: 600;
+}
+.elig-badge.yes { background: #dcfce7; color: #166534; }
+.elig-badge.partial { background: #fef9c3; color: #854d0e; }
+.elig-badge.no { background: #fee2e2; color: #991b1b; }
+[data-theme="dark"] .elig-badge.yes { background: #14532d; color: #86efac; }
+[data-theme="dark"] .elig-badge.partial { background: #713f12; color: #fde047; }
+[data-theme="dark"] .elig-badge.no { background: #7f1d1d; color: #fca5a5; }
+/* Status badges */
+.status-badge {
+  display: inline-flex; padding: 2px 8px;
+  border-radius: 10px; font-size: 11px; font-weight: 600;
+}
+.status-not-started { background: var(--surface-alt); color: var(--text-muted); }
+.status-researching { background: #dbeafe; color: #1e40af; }
+.status-in-progress { background: #fef9c3; color: #854d0e; }
+.status-submitted { background: #d1fae5; color: #065f46; }
+.status-awarded { background: #bbf7d0; color: #14532d; }
+.status-denied { background: #fee2e2; color: #991b1b; }
+[data-theme="dark"] .status-researching { background: #1e3a5f; color: #93c5fd; }
+[data-theme="dark"] .status-in-progress { background: #713f12; color: #fde047; }
+[data-theme="dark"] .status-submitted { background: #064e3b; color: #6ee7b7; }
+[data-theme="dark"] .status-awarded { background: #14532d; color: #86efac; }
+[data-theme="dark"] .status-denied { background: #7f1d1d; color: #fca5a5; }
+/* Kanban */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px; margin-top: 16px;
+}
+.kanban-col {
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 12px; min-height: 120px;
+}
+.kanban-col-title {
+  font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 10px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--border);
+}
+.kanban-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px;
+  margin-bottom: 8px; font-size: 13px;
+  cursor: pointer; transition: all var(--transition);
+}
+.kanban-item:hover { box-shadow: var(--shadow); }
+.kanban-item .ki-amount { font-size: 12px; color: var(--success); font-weight: 600; }
+/* Filters bar */
+.filters-bar {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 16px; align-items: flex-end;
+}
+.filters-bar .form-group { margin-bottom: 0; flex: 1; min-width: 150px; }
+.filters-bar .form-control { font-size: 13px; padding: 6px 10px; }
+/* Search */
+.search-box {
+  position: relative; flex: 2; min-width: 200px;
+}
+.search-box input {
+  width: 100%; padding: 8px 12px 8px 32px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.search-box input:focus { outline: none; border-color: var(--gold); }
+.search-box::before {
+  content: '\1F50D'; position: absolute;
+  left: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 14px;
+}
+/* Timeline */
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before {
+  content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+  width: 2px; background: var(--border);
+}
+.timeline-item { position: relative; margin-bottom: 24px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -24px; top: 4px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--surface);
+}
+.timeline-item.past::before { background: var(--text-muted); }
+.timeline-item.current::before { background: var(--success); box-shadow: 0 0 0 4px rgba(22,163,74,0.2); }
+.timeline-period { font-weight: 700; color: var(--navy-light); margin-bottom: 4px; }
+[data-theme="dark"] .timeline-period { color: var(--gold); }
+.timeline-tasks { font-size: 14px; color: var(--text-muted); }
+.timeline-tasks li { margin-bottom: 3px; list-style: disc inside; }
+/* Modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 200;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%; max-width: 600px;
+  max-height: 85vh; overflow-y: auto;
+  padding: 24px;
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px;
+}
+.modal-header h3 { font-size: 18px; }
+.modal-close {
+  background: none; border: none; font-size: 22px;
+  color: var(--text-muted); padding: 4px;
+}
+.modal-close:hover { color: var(--text); }
+.modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+/* Hamburger */
+.hamburger {
+  display: none; position: fixed; top: 12px; left: 12px; z-index: 150;
+  background: var(--navy); color: #fff; border: none;
+  width: 40px; height: 40px; border-radius: var(--radius);
+  font-size: 20px; align-items: center; justify-content: center;
+}
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4); z-index: 90;
+}
+/* Print styles */
+@media print {
+  .sidebar, .hamburger, .sidebar-overlay, .filters-bar, .btn, .nav-item { display: none !important; }
+  .main { margin-left: 0 !important; padding: 10px !important; }
+  .scholarship-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+}
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .main { margin-left: 0; padding: 16px; padding-top: 60px; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .kanban-board { grid-template-columns: 1fr; }
+  .filters-bar { flex-direction: column; }
+}
+/* Utility */
+.text-muted { color: var(--text-muted); }
+.text-sm { font-size: 13px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-8 { gap: 8px; }
+.gap-16 { gap: 16px; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.hidden { display: none !important; }
+.countdown { font-size: 12px; font-weight: 700; }
+.countdown.urgent { color: var(--danger); }
+.countdown.soon { color: var(--warning); }
+.countdown.ok { color: var(--success); }
+a { color: var(--info); }
+[data-theme="dark"] a { color: #60a5fa; }
+.sch-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.notes-preview { font-size: 12px; color: var(--text-muted); font-style: italic; margin-top: 6px; }
+</style>
+</head>
+<body>
+<!-- Hamburger for mobile -->
+<button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>&#127891; Scholarship Tracker</h1>
+      <p>Class of 2028 &middot; Virginia</p>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+        <span class="icon">&#128202;</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="browse" onclick="showPage('browse')">
+        <span class="icon">&#128218;</span> Browse Scholarships
+      </button>
+      <button class="nav-item" data-page="kanban" onclick="showPage('kanban')">
+        <span class="icon">&#128203;</span> Application Board
+      </button>
+      <button class="nav-item" data-page="profile" onclick="showPage('profile')">
+        <span class="icon">&#128100;</span> My Profile
+      </button>
+      <button class="nav-item" data-page="timeline" onclick="showPage('timeline')">
+        <span class="icon">&#128197;</span> Timeline Guide
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">&#9790;</span> <span id="themeLabel">Dark Mode</span>
+      </button>
+      <button class="theme-toggle" onclick="showExportModal()">
+        <span>&#128190;</span> Export / Backup
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- ===== DASHBOARD ===== -->
+    <div class="page active" id="page-dashboard">
+      <div class="main-header">
+        <h2>Dashboard</h2>
+        <span class="text-sm text-muted">Class of 2028 &middot; College Fall 2028</span>
+      </div>
+      <div class="stats-row" id="statsRow"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Application Progress</span>
+          <span class="text-sm text-muted" id="progressLabel"></span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Upcoming Deadlines</span>
+        </div>
+        <div id="upcomingDeadlines"></div>
+      </div>
+      <div class="card mt-16">
+        <div class="card-header">
+          <span class="card-title">Recent Activity</span>
+        </div>
+        <div id="recentActivity" class="text-sm text-muted">No activity yet. Start by browsing scholarships and updating statuses.</div>
+      </div>
+    </div>
+
+    <!-- ===== BROWSE SCHOLARSHIPS ===== -->
+    <div class="page" id="page-browse">
+      <div class="main-header">
+        <h2>Browse Scholarships</h2>
+        <button class="btn btn-gold" onclick="showAddModal()">+ Add Custom</button>
+      </div>
+      <div class="filters-bar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search scholarships..." oninput="renderBrowse()">
+        </div>
+        <div class="form-group">
+          <select class="form-control" id="filterCategory" onchange="renderBrowse()">
+            <option value="">All Categories</option>
+            <option value="national">National</option>
+            <option value="state">Virginia / State</option>
+            <option value="university">University Auto-Merit</option>
+            <option value="stem">STEM</option>
+            <option value="service">Community Service</option>
+            <option value="essay">Essay-Based</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select class="form-control" id="filterStatus" onchange="renderBrowse()">
+            <option value="">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="Researching">Researching</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Awarded">Awarded</option>
+            <option value="Denied">Denied</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select class="form-control" id="filterSort" onchange="renderBrowse()">
+            <option value="deadline">Sort: Deadline</option>
+            <option value="amount-desc">Sort: Amount (High)</option>
+            <option value="amount-asc">Sort: Amount (Low)</option>
+            <option value="name">Sort: Name A-Z</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select class="form-control" id="filterEligibility" onchange="renderBrowse()">
+            <option value="">All Eligibility</option>
+            <option value="eligible">Eligible</option>
+            <option value="partial">Partial Match</option>
+            <option value="ineligible">Not Eligible</option>
+          </select>
+        </div>
+      </div>
+      <div class="text-sm text-muted mb-8" id="browseCount"></div>
+      <div class="scholarship-grid" id="scholarshipGrid"></div>
+    </div>
+
+    <!-- ===== KANBAN BOARD ===== -->
+    <div class="page" id="page-kanban">
+      <div class="main-header">
+        <h2>Application Board</h2>
+        <span class="text-sm text-muted">Click a card to update its status</span>
+      </div>
+      <div class="kanban-board" id="kanbanBoard"></div>
+    </div>
+
+    <!-- ===== PROFILE ===== -->
+    <div class="page" id="page-profile">
+      <div class="main-header">
+        <h2>My Profile</h2>
+        <span class="text-sm text-muted">Used for eligibility matching</span>
+      </div>
+      <div class="card">
+        <div class="card-title mb-16">Student Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Unweighted GPA (4.0 scale)</label>
+            <input type="number" class="form-control" id="profGPA" min="0" max="4.0" step="0.01" placeholder="e.g. 3.85">
+          </div>
+          <div class="form-group">
+            <label>Weighted GPA (5.0 scale)</label>
+            <input type="number" class="form-control" id="profGPAW" min="0" max="5.0" step="0.01" placeholder="e.g. 4.30">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>SAT Score (out of 1600)</label>
+            <input type="number" class="form-control" id="profSAT" min="400" max="1600" step="10" placeholder="e.g. 1420">
+          </div>
+          <div class="form-group">
+            <label>ACT Score (out of 36)</label>
+            <input type="number" class="form-control" id="profACT" min="1" max="36" step="1" placeholder="e.g. 32">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>PSAT/NMSQT Score (out of 1520)</label>
+            <input type="number" class="form-control" id="profPSAT" min="320" max="1520" step="10" placeholder="e.g. 1380">
+          </div>
+          <div class="form-group">
+            <label>Class Rank (optional)</label>
+            <input type="text" class="form-control" id="profRank" placeholder="e.g. Top 10%">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Virginia Resident?</label>
+            <select class="form-control" id="profResident">
+              <option value="">Select...</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Intended Major(s)</label>
+            <input type="text" class="form-control" id="profMajor" placeholder="e.g. Computer Science, Engineering">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Extracurriculars &amp; Interests (comma-separated)</label>
+          <textarea class="form-control" id="profExtras" placeholder="e.g. Debate, NHS, Varsity Soccer, Robotics, Volunteer EMT"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Community Service Hours</label>
+          <input type="number" class="form-control" id="profService" min="0" step="1" placeholder="e.g. 150">
+        </div>
+        <button class="btn btn-gold mt-12" onclick="saveProfile()">Save Profile</button>
+        <span class="text-sm text-muted" id="profileSaveMsg" style="margin-left:12px;"></span>
+      </div>
+    </div>
+
+    <!-- ===== TIMELINE ===== -->
+    <div class="page" id="page-timeline">
+      <div class="main-header">
+        <h2>Class of 2028 Timeline</h2>
+        <span class="text-sm text-muted">Scholarship planning guide</span>
+      </div>
+      <div class="card">
+        <div class="timeline" id="timelineContent"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Detail / Edit Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Scholarship Details</h3>
+      <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- Add / Edit Scholarship Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="addModalTitle">Add Custom Scholarship</h3>
+      <button class="modal-close" onclick="closeModal('addModal')">&times;</button>
+    </div>
+    <div id="addModalBody">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Scholarship Name *</label>
+          <input type="text" class="form-control" id="addName" placeholder="e.g. Local Rotary Scholarship">
+        </div>
+        <div class="form-group">
+          <label>Sponsor</label>
+          <input type="text" class="form-control" id="addSponsor" placeholder="e.g. Rotary Club of Fairfax">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount ($)</label>
+          <input type="number" class="form-control" id="addAmount" placeholder="e.g. 5000">
+        </div>
+        <div class="form-group">
+          <label>Deadline</label>
+          <input type="date" class="form-control" id="addDeadline">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <select class="form-control" id="addCategory">
+            <option value="national">National</option>
+            <option value="state">Virginia / State</option>
+            <option value="university">University Auto-Merit</option>
+            <option value="stem">STEM</option>
+            <option value="service">Community Service</option>
+            <option value="essay">Essay-Based</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Renewable?</label>
+          <select class="form-control" id="addRenewable">
+            <option value="No">No</option>
+            <option value="Yes">Yes (4 years)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Eligibility / Requirements</label>
+        <textarea class="form-control" id="addEligibility" placeholder="e.g. 3.5+ GPA, Virginia resident, community service"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Website URL</label>
+        <input type="text" class="form-control" id="addURL" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label>Min GPA Requirement</label>
+        <input type="number" class="form-control" id="addMinGPA" min="0" max="4.0" step="0.01" placeholder="e.g. 3.5">
+      </div>
+      <div class="form-group">
+        <label>Min SAT Requirement</label>
+        <input type="number" class="form-control" id="addMinSAT" min="400" max="1600" step="10" placeholder="e.g. 1200">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('addModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveCustomScholarship()">Save Scholarship</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Export &amp; Backup</h3>
+      <button class="modal-close" onclick="closeModal('exportModal')">&times;</button>
+    </div>
+    <div>
+      <div class="mb-16">
+        <p class="text-sm mb-8"><strong>Export Scholarship List (CSV)</strong></p>
+        <button class="btn btn-primary" onclick="exportCSV()">&#128196; Download CSV</button>
+      </div>
+      <div class="mb-16">
+        <p class="text-sm mb-8"><strong>Print-Friendly View</strong></p>
+        <button class="btn btn-primary" onclick="window.print()">&#128424; Print / Save PDF</button>
+      </div>
+      <div class="mb-16">
+        <p class="text-sm mb-8"><strong>Backup All Data (JSON)</strong></p>
+        <button class="btn btn-primary" onclick="exportJSON()">&#128190; Export JSON Backup</button>
+      </div>
+      <div>
+        <p class="text-sm mb-8"><strong>Restore from Backup</strong></p>
+        <input type="file" id="importFile" accept=".json" style="font-size:13px;" onchange="importJSON(event)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== SCHOLARSHIP DATABASE =====
+const DEFAULT_SCHOLARSHIPS = [
+  {"id": "national-merit-2500", "name": "National Merit $2,500 Scholarship", "sponsor": "National Merit Scholarship Corp.", "amount": 2500, "deadline": "2027-10-15", "category": "national", "eligibility": "PSAT/NMSQT semifinalist; U.S. citizen or permanent resident.", "url": "https://www.nationalmerit.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "national-merit-corporate", "name": "National Merit Corporate-Sponsored Scholarship", "sponsor": "Corporate sponsors via NMSC", "amount": 10000, "deadline": "2027-10-15", "category": "national", "eligibility": "National Merit Finalist; corporate sponsor employee connection may apply.", "url": "https://www.nationalmerit.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "coca-cola-scholars", "name": "Coca-Cola Scholars Program", "sponsor": "Coca-Cola Scholars Foundation", "amount": 20000, "deadline": "2027-10-31", "category": "service", "eligibility": "3.0+ GPA; strong leadership and community service; U.S. citizen; current senior.", "url": "https://www.coca-colascholarsfoundation.org/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "elks-mvs", "name": "Elks Most Valuable Student", "sponsor": "Elks National Foundation", "amount": 50000, "deadline": "2027-11-05", "category": "service", "eligibility": "U.S. citizen; judged on scholarship, leadership, financial need (but merit-primary).", "url": "https://www.elks.org/scholars/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "cameron-impact", "name": "Cameron Impact Scholarship", "sponsor": "Bryan Cameron Education Foundation", "amount": 200000, "deadline": "2027-09-14", "category": "service", "eligibility": "1500+ SAT or 34+ ACT; strong leadership and community involvement; full tuition 4 years.", "url": "https://www.cameronimpactscholarship.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 1500, "requiresResident": false},
+  {"id": "stamps-scholarship", "name": "Stamps Scholarship", "sponsor": "Stamps Family Charitable Foundation", "amount": 200000, "deadline": "2028-01-15", "category": "national", "eligibility": "Nominated by partner universities; full cost of attendance + enrichment fund; varies by school.", "url": "https://www.stampsfoundation.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "jack-kent-cooke", "name": "Jack Kent Cooke College Scholarship", "sponsor": "Jack Kent Cooke Foundation", "amount": 55000, "deadline": "2027-11-14", "category": "national", "eligibility": "High-achieving; 3.5+ GPA; financial need (merit + need hybrid). Up to $55K/year.", "url": "https://www.jkcf.org/our-scholarships/", "renewable": "Yes", "minGPA": 3.5, "minSAT": 0, "requiresResident": false},
+  {"id": "davidson-fellows", "name": "Davidson Fellows Scholarship", "sponsor": "Davidson Institute", "amount": 50000, "deadline": "2028-02-14", "category": "stem", "eligibility": "Students 18 or under; significant STEM, literature, music, or philosophy project.", "url": "https://www.davidsongifted.org/fellows/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "regeneron-sts", "name": "Regeneron Science Talent Search", "sponsor": "Regeneron / Society for Science", "amount": 250000, "deadline": "2027-11-13", "category": "stem", "eligibility": "Original STEM research project; high school senior; top award $250K.", "url": "https://www.societyforscience.org/regeneron-sts/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "amazon-future-engineer", "name": "Amazon Future Engineer Scholarship", "sponsor": "Amazon", "amount": 40000, "deadline": "2028-01-20", "category": "stem", "eligibility": "Interest in computer science; plan to major CS or related; $10K/year for 4 years.", "url": "https://www.amazonfutureengineer.com/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "buick-achievers", "name": "Buick Achievers Scholarship", "sponsor": "General Motors", "amount": 100000, "deadline": "2028-02-28", "category": "stem", "eligibility": "STEM major interest; demonstrates leadership and community service; $25K/yr renewable.", "url": "https://www.buickachievers.com/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "prudential-spirit", "name": "Prudential Spirit of Community Awards", "sponsor": "Prudential Financial", "amount": 5000, "deadline": "2027-11-08", "category": "service", "eligibility": "Outstanding community service; grades 5-12; state and national awards.", "url": "https://spirit.prudential.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "doodle-for-google", "name": "Doodle for Google", "sponsor": "Google", "amount": 30000, "deadline": "2028-03-04", "category": "essay", "eligibility": "Create a Google Doodle artwork; K-12; $30K scholarship + tech grant to school.", "url": "https://doodles.google.com/d4g/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ron-brown-scholar", "name": "Ron Brown Scholar Program", "sponsor": "CAP Charitable Foundation", "amount": 40000, "deadline": "2028-01-09", "category": "service", "eligibility": "African American; excellent academics; community service; leadership; $10K/yr for 4 years.", "url": "https://www.ronbrown.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "aes-engineering", "name": "AES Engineering Scholarship", "sponsor": "AES Corporation", "amount": 500, "deadline": "2027-10-07", "category": "stem", "eligibility": "Plan to enroll in engineering program; essay-based; open to all.", "url": "https://www.aesengineers.com/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "horatio-alger", "name": "Horatio Alger Scholarship", "sponsor": "Horatio Alger Association", "amount": 25000, "deadline": "2027-10-25", "category": "service", "eligibility": "Demonstrated integrity and perseverance; 2.0+ GPA; critical financial need.", "url": "https://scholars.horatioalger.org/", "renewable": "No", "minGPA": 2.0, "minSAT": 0, "requiresResident": false},
+  {"id": "scholastic-art-writing", "name": "Scholastic Art & Writing Awards", "sponsor": "Alliance for Young Artists & Writers", "amount": 10000, "deadline": "2027-12-01", "category": "essay", "eligibility": "Submit original art or writing; grades 7-12; regional and national recognition + scholarships.", "url": "https://www.artandwriting.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "siemens-comp-science", "name": "Siemens Competition (replaced by Regeneron ISEF feeder)", "sponsor": "Society for Science", "amount": 75000, "deadline": "2027-11-15", "category": "stem", "eligibility": "Compete at regional science fair \u2192 qualify for ISEF; awards up to $75K.", "url": "https://www.societyforscience.org/isef/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "us-presidential-scholars", "name": "U.S. Presidential Scholars Program", "sponsor": "U.S. Department of Education", "amount": 0, "deadline": "2028-01-15", "category": "essay", "eligibility": "Top SAT/ACT or artistic achievement; nominated by College Board or Chief State School Officer. Prestigious recognition.", "url": "https://www2.ed.gov/programs/psp/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "jfk-profiles-courage", "name": "JFK Profile in Courage Essay Contest", "sponsor": "John F. Kennedy Library Foundation", "amount": 10000, "deadline": "2028-01-12", "category": "essay", "eligibility": "Essay on political courage; U.S. high school student grades 9-12; first place $10K.", "url": "https://www.jfklibrary.org/learn/education/profile-in-courage-essay-contest", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "nhs-scholarship", "name": "National Honor Society Scholarship", "sponsor": "National Honor Society", "amount": 25000, "deadline": "2027-11-30", "category": "service", "eligibility": "NHS member; strong academics, service, leadership, character.", "url": "https://www.nhs.us/students/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "voice-of-democracy", "name": "VFW Voice of Democracy", "sponsor": "Veterans of Foreign Wars", "amount": 30000, "deadline": "2027-10-31", "category": "essay", "eligibility": "Audio essay contest on patriotic theme; grades 9-12; national prize $30K.", "url": "https://www.vfw.org/community/youth-and-education/youth-scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "us-senate-youth", "name": "U.S. Senate Youth Program", "sponsor": "William Randolph Hearst Foundation", "amount": 10000, "deadline": "2027-09-19", "category": "national", "eligibility": "Elected student officers; strong interest in government; $10K scholarship + Washington Week.", "url": "https://ussenateyouth.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "dept-of-defense-smart", "name": "DoD SMART Scholarship", "sponsor": "U.S. Department of Defense", "amount": 200000, "deadline": "2027-12-01", "category": "stem", "eligibility": "STEM majors; full tuition + stipend; service commitment to DoD after graduation.", "url": "https://www.smartscholarship.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "goldwater-scholarship", "name": "Barry Goldwater Scholarship", "sponsor": "Goldwater Foundation", "amount": 7500, "deadline": "2028-01-26", "category": "stem", "eligibility": "STEM sophomores/juniors (college level); university nomination; research career intent. Note: applies to college freshmen/sophomores.", "url": "https://goldwaterscholarship.gov/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "vsgc-stem", "name": "VSGC STEM Scholarship", "sponsor": "Virginia Space Grant Consortium", "amount": 8000, "deadline": "2028-02-07", "category": "state", "eligibility": "Virginia resident; STEM major; 3.0+ GPA; enrolled full-time at VA institution; renewable.", "url": "https://vsgc.odu.edu/", "renewable": "Yes", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-dar", "name": "Virginia DAR Scholarship", "sponsor": "Virginia Daughters of the American Revolution", "amount": 1000, "deadline": "2028-01-15", "category": "state", "eligibility": "Virginia resident; good academic record; merit, patriotism, and service.", "url": "https://www.vadar.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-bpw", "name": "Virginia BPW Foundation Scholarship", "sponsor": "Virginia Business & Professional Women", "amount": 2500, "deadline": "2028-04-01", "category": "state", "eligibility": "Virginia resident pursuing education at VA institution; essay required.", "url": "https://www.bpwva.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-sheriffs", "name": "Virginia Sheriffs' Institute Scholarship", "sponsor": "Virginia Sheriffs' Institute", "amount": 1000, "deadline": "2028-05-01", "category": "state", "eligibility": "Virginia resident; criminal justice or related major preferred; 3.0+ GPA.", "url": "https://vasheriffsinstitute.org/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "garden-club-va", "name": "Garden Club of Virginia Scholarship", "sponsor": "Garden Club of Virginia", "amount": 4000, "deadline": "2028-02-01", "category": "state", "eligibility": "Virginia resident; study landscape architecture, horticulture, or related field at VA school.", "url": "https://www.gcvirginia.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-tech-presidential", "name": "Virginia Tech Presidential Scholarship", "sponsor": "Virginia Tech", "amount": 25000, "deadline": "2027-12-01", "category": "state", "eligibility": "Auto-merit with admission; top academics ~1400+ SAT, 4.0+ GPA; full in-state tuition for top tier.", "url": "https://www.vt.edu/admissions/scholarships.html", "renewable": "No", "minGPA": 4.0, "minSAT": 1400, "requiresResident": true},
+  {"id": "uva-jefferson-scholars", "name": "UVA Jefferson Scholars Program", "sponsor": "University of Virginia", "amount": 200000, "deadline": "2027-11-01", "category": "university", "eligibility": "Nomination by high school; full cost of attendance; exceptional leadership, scholarship, citizenship.", "url": "https://www.jeffersonscholars.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "uva-echols", "name": "UVA Echols Scholars Program", "sponsor": "University of Virginia", "amount": 0, "deadline": "2028-01-05", "category": "university", "eligibility": "No separate application; top ~5% of admitted students; priority registration, no area requirements. Prestige, not monetary.", "url": "https://college.as.virginia.edu/echols", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "wm-1693-scholars", "name": "W&M 1693 Scholars Program", "sponsor": "William & Mary", "amount": 200000, "deadline": "2028-01-01", "category": "university", "eligibility": "Full scholarship; separate application by W&M deadline; top academics and leadership.", "url": "https://www.wm.edu/admission/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "jmu-centennial", "name": "JMU Centennial Scholars Award", "sponsor": "James Madison University", "amount": 8000, "deadline": "2028-01-15", "category": "university", "eligibility": "Automatic with application; 3.5+ GPA and 1200+ SAT; in-state and out-of-state.", "url": "https://www.jmu.edu/financialaid/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1200, "requiresResident": true},
+  {"id": "vcu-presidential", "name": "VCU Presidential Scholarship", "sponsor": "Virginia Commonwealth University", "amount": 10000, "deadline": "2028-02-01", "category": "university", "eligibility": "3.5+ GPA, 1200+ SAT; automatic with admission; VA resident preferred.", "url": "https://www.vcu.edu/admissions/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1200, "requiresResident": true},
+  {"id": "gmu-presidential", "name": "George Mason Presidential Scholarship", "sponsor": "George Mason University", "amount": 12000, "deadline": "2028-02-01", "category": "state", "eligibility": "Auto-merit with application; 3.7+ GPA, 1300+ SAT; $3K-$12K based on credentials.", "url": "https://www.gmu.edu/admissions/scholarships/", "renewable": "No", "minGPA": 3.7, "minSAT": 1300, "requiresResident": true},
+  {"id": "liberty-academic", "name": "Liberty University Academic Scholarship", "sponsor": "Liberty University", "amount": 16000, "deadline": "2028-03-01", "category": "university", "eligibility": "Auto-merit; based on GPA and test scores; up to $16K/year.", "url": "https://www.liberty.edu/financial-aid/scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "odu-provost", "name": "ODU Provost Scholarship", "sponsor": "Old Dominion University", "amount": 6000, "deadline": "2028-02-01", "category": "university", "eligibility": "3.5+ GPA, 1200+ SAT; automatic merit with admission.", "url": "https://www.odu.edu/admission/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1200, "requiresResident": true},
+  {"id": "radford-honors", "name": "Radford University Honors Academy Scholarship", "sponsor": "Radford University", "amount": 5000, "deadline": "2028-02-15", "category": "university", "eligibility": "3.5+ GPA, 1150+ SAT; acceptance to Honors Academy.", "url": "https://www.radford.edu/content/admissions/scholarships/", "renewable": "No", "minGPA": 3.5, "minSAT": 1150, "requiresResident": true},
+  {"id": "christopher-newport-pres", "name": "CNU Presidential Leadership Program", "sponsor": "Christopher Newport University", "amount": 24000, "deadline": "2027-12-01", "category": "university", "eligibility": "Top academics; separate leadership program application; includes study-abroad funds.", "url": "https://cnu.edu/admission/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "longwood-merit", "name": "Longwood University Merit Scholarship", "sponsor": "Longwood University", "amount": 8000, "deadline": "2028-01-15", "category": "university", "eligibility": "Automatic merit consideration with application; based on GPA and SAT.", "url": "https://www.longwood.edu/admissions/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "mary-washington-merit", "name": "UMW Eagle Award", "sponsor": "University of Mary Washington", "amount": 14000, "deadline": "2028-02-01", "category": "state", "eligibility": "Auto-merit with admission application; top tier based on GPA and test scores.", "url": "https://www.umw.edu/admissions/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "vmi-merit", "name": "VMI Institute Scholarship", "sponsor": "Virginia Military Institute", "amount": 20000, "deadline": "2028-02-01", "category": "university", "eligibility": "Academic merit + leadership; ROTC scholarships also available; separate from federal aid.", "url": "https://www.vmi.edu/admissions/financial-aid/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "fairfax-county-scholarship", "name": "Fairfax County Public Schools Scholarship Bulletin", "sponsor": "Various (via FCPS bulletin)", "amount": 10000, "deadline": "", "category": "state", "eligibility": "Aggregated local scholarships for FCPS seniors; dozens of individual awards. Check bulletin.", "url": "https://www.fcps.edu/resources/family-engagement/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "loudoun-education-foundation", "name": "Loudoun Education Foundation Scholarships", "sponsor": "Loudoun Education Foundation", "amount": 5000, "deadline": "2028-03-15", "category": "state", "eligibility": "Loudoun County seniors; merit-based; multiple specific awards available.", "url": "https://www.loudounteched.com/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "arlington-cf", "name": "Arlington Community Foundation Scholarships", "sponsor": "Arlington Community Foundation", "amount": 10000, "deadline": "2028-03-01", "category": "state", "eligibility": "Arlington County high school seniors; multiple named scholarships; merit and service.", "url": "https://www.arlcf.org/grants-scholarships/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "prince-william-cf", "name": "Prince William Community Foundation Scholarships", "sponsor": "Prince William Community Foundation", "amount": 3000, "deadline": "2028-03-15", "category": "state", "eligibility": "Prince William County seniors; merit-based awards; various sponsors.", "url": "https://www.pwcf.org/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "alexandria-scholarship-fund", "name": "Alexandria Scholarship Fund", "sponsor": "Alexandria Scholarship Fund", "amount": 6000, "deadline": "2028-03-15", "category": "state", "eligibility": "Alexandria City high school seniors; merit-based academic achievement and involvement.", "url": "https://www.alexscholarshipfund.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "virginia-529-scholarship", "name": "Virginia529 Invest in Education Scholarship", "sponsor": "Virginia529", "amount": 5000, "deadline": "2028-02-15", "category": "state", "eligibility": "Virginia resident; plan to attend VA college or university; essay-based merit award.", "url": "https://www.virginia529.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-tech-engineering-merit", "name": "Virginia Tech Engineering Dean's Scholarship", "sponsor": "Virginia Tech College of Engineering", "amount": 15000, "deadline": "2027-12-01", "category": "state", "eligibility": "Engineering applicants; auto-merit consideration; strong math/science background.", "url": "https://eng.vt.edu/admissions/scholarships.html", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "national-merit-college-sponsored", "name": "National Merit College-Sponsored Scholarship", "sponsor": "Individual colleges via NMSC", "amount": 80000, "deadline": "2027-10-15", "category": "national", "eligibility": "National Merit Finalist who lists a sponsoring college as first choice; award varies by college.", "url": "https://www.nationalmerit.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "daughters-of-cincinnati", "name": "Daughters of the Cincinnati Scholarship", "sponsor": "Daughters of the Cincinnati", "amount": 20000, "deadline": "2028-03-15", "category": "national", "eligibility": "Daughter of active-duty, retired, or deceased military officer; academic merit; renewable.", "url": "https://www.daughters1894.org/scholarship-program", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "american-legion-oratorical", "name": "American Legion Oratorical Contest", "sponsor": "The American Legion", "amount": 25000, "deadline": "2027-12-15", "category": "essay", "eligibility": "Constitutional speech contest; local \u2192 state \u2192 national; national winner $25K.", "url": "https://www.legion.org/oratorical", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "rotary-va", "name": "Local Rotary Club Scholarship (Virginia)", "sponsor": "Rotary International (local clubs)", "amount": 5000, "deadline": "2028-03-01", "category": "state", "eligibility": "Contact local Rotary club; merit + service based; varies by club.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "kiwanis-va", "name": "Local Kiwanis Club Scholarship (Virginia)", "sponsor": "Kiwanis International (local clubs)", "amount": 3000, "deadline": "2028-04-01", "category": "state", "eligibility": "Contact local Kiwanis club; merit and service; Key Club members may have preference.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "nsbe-scholarship", "name": "National Society of Black Engineers Scholarship", "sponsor": "NSBE", "amount": 10000, "deadline": "2027-12-01", "category": "stem", "eligibility": "African American student pursuing engineering; NSBE membership; merit-based.", "url": "https://www.nsbe.org/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "shpe-scholarship", "name": "SHPE Foundation Scholarship", "sponsor": "Society of Hispanic Professional Engineers", "amount": 5000, "deadline": "2028-01-31", "category": "stem", "eligibility": "Hispanic student pursuing STEM degree; 3.0+ GPA; SHPE membership.", "url": "https://www.shpe.org/students/scholarships", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "swetechfire-scholarship", "name": "SWE Scholarship (Society of Women Engineers)", "sponsor": "Society of Women Engineers", "amount": 10000, "deadline": "2028-02-15", "category": "stem", "eligibility": "Female student pursuing engineering/CS degree; merit-based; 3.0+ GPA.", "url": "https://scholarships.swe.org/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "young-arts", "name": "National YoungArts Foundation Award", "sponsor": "National YoungArts Foundation", "amount": 10000, "deadline": "2027-10-11", "category": "essay", "eligibility": "Ages 15-18; visual, literary, or performing arts; merit-based portfolio review.", "url": "https://www.youngarts.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ncwit-award", "name": "NCWIT Award for Aspirations in Computing", "sponsor": "National Center for Women & IT", "amount": 2500, "deadline": "2027-11-07", "category": "stem", "eligibility": "Female/non-binary students grades 9-12; interest in computing; regional and national awards.", "url": "https://www.aspirations.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "nfib-young-entrepreneur", "name": "NFIB Young Entrepreneur Awards", "sponsor": "National Federation of Independent Business", "amount": 12000, "deadline": "2027-12-18", "category": "national", "eligibility": "High school senior with entrepreneurial experience; started or run a business or created something innovative.", "url": "https://www.nfib.com/foundations/yea/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "tallo-scholarship", "name": "Tallo STEM Scholarship", "sponsor": "Tallo (formerly Raise.me)", "amount": 5000, "deadline": "2028-03-01", "category": "stem", "eligibility": "STEM interest; create a Tallo profile; merit/achievement-based selection.", "url": "https://www.tallo.com/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "collegeboard-opportunity", "name": "College Board Opportunity Scholarships", "sponsor": "College Board", "amount": 40000, "deadline": "2028-02-15", "category": "national", "eligibility": "Complete steps: build college list, practice for SAT, strengthen profile, apply, etc. Up to $40K.", "url": "https://opportunity.collegeboard.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "military-child-scholarship", "name": "Military Child Education Coalition Scholarship", "sponsor": "MCEC", "amount": 5000, "deadline": "2028-03-01", "category": "service", "eligibility": "Military-connected student; merit + leadership; must attend college/university.", "url": "https://www.militarychild.org/programs/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "tylenol-future-care", "name": "Tylenol Future Care Scholarship", "sponsor": "Tylenol/Johnson & Johnson", "amount": 10000, "deadline": "2028-01-15", "category": "stem", "eligibility": "Pursuing health-related career; strong academics; community involvement.", "url": "https://www.tylenol.com/scholarship", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "cooke-young-scholars", "name": "Jack Kent Cooke Young Scholars Program", "sponsor": "Jack Kent Cooke Foundation", "amount": 5000, "deadline": "2027-04-15", "category": "national", "eligibility": "High-achieving 7th graders (apply early); intensive 5-year program through high school.", "url": "https://www.jkcf.org/our-scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "daniels-scholarship", "name": "Daniels Scholarship", "sponsor": "Daniels Fund", "amount": 100000, "deadline": "2027-11-15", "category": "service", "eligibility": "Strong character, leadership, community service. Must attend school in CO, NM, UT, or WY.", "url": "https://www.danielsfund.org/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "burger-king-scholars", "name": "Burger King Scholars Program", "sponsor": "Burger King McLamore Foundation", "amount": 50000, "deadline": "2027-12-15", "category": "service", "eligibility": "2.5+ GPA; U.S./Canada resident; community involvement and work experience.", "url": "https://www.burgerkingscholarship.com/", "renewable": "No", "minGPA": 2.5, "minSAT": 0, "requiresResident": false},
+  {"id": "jackie-robinson", "name": "Jackie Robinson Foundation Scholarship", "sponsor": "Jackie Robinson Foundation", "amount": 30000, "deadline": "2028-02-01", "category": "service", "eligibility": "Minority student; SAT 1000+ or ACT 21+; leadership potential.", "url": "https://www.jackierobinson.org/apply/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "jefferson-award-students", "name": "Jefferson Award for Public Service - Students In Action", "sponsor": "Jefferson Awards Foundation", "amount": 5000, "deadline": "2028-03-01", "category": "service", "eligibility": "Students who have led service projects; national recognition and scholarship awards.", "url": "https://www.jeffersonawards.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "science-olympiad-scholarship", "name": "Science Olympiad National Tournament Awards", "sponsor": "Science Olympiad", "amount": 5000, "deadline": "2028-05-15", "category": "stem", "eligibility": "Compete at regional/state/national Science Olympiad; top performers receive scholarship awards.", "url": "https://scioly.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "intel-isef", "name": "ISEF (International Science and Engineering Fair) Awards", "sponsor": "Society for Science", "amount": 75000, "deadline": "2028-03-15", "category": "stem", "eligibility": "Qualify through regional science fair; compete at ISEF for scholarships up to $75K.", "url": "https://www.societyforscience.org/isef/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usabo-scholarship", "name": "USA Biology Olympiad (USABO) Awards", "sponsor": "Center for Excellence in Education", "amount": 5000, "deadline": "2028-02-01", "category": "stem", "eligibility": "Compete in USABO; top 20 attend training camp; team of 4 represents USA at IBO.", "url": "https://www.usabo-trc.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usaco-scholarship", "name": "USA Computing Olympiad (USACO) Recognition", "sponsor": "USACO", "amount": 0, "deadline": "2028-01-01", "category": "stem", "eligibility": "Competitive programming contest; Platinum/Gold divisions are prestigious credential.", "url": "https://usaco.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usamo-scholarship", "name": "USA Math Olympiad (AMC/AIME/USAMO) Awards", "sponsor": "Mathematical Association of America", "amount": 5000, "deadline": "2028-02-01", "category": "stem", "eligibility": "AMC 10/12 -> AIME -> USAMO pipeline; top scorers invited to MOP.", "url": "https://www.maa.org/math-competitions/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usapho-scholarship", "name": "USA Physics Olympiad (USAPhO) Awards", "sponsor": "American Association of Physics Teachers", "amount": 3000, "deadline": "2028-01-15", "category": "stem", "eligibility": "F=ma exam -> USAPhO -> US Physics Team selection.", "url": "https://www.aapt.org/physicsteam/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "usnco-scholarship", "name": "USA Chemistry Olympiad (USNCO) Awards", "sponsor": "American Chemical Society", "amount": 3000, "deadline": "2028-03-01", "category": "stem", "eligibility": "Local section exam -> national exam -> study camp -> IChO team.", "url": "https://www.acs.org/education/students/highschool/olympiad.html", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "cyber-patriot", "name": "CyberPatriot Scholarship Awards", "sponsor": "Air & Space Forces Association", "amount": 4000, "deadline": "2027-10-01", "category": "stem", "eligibility": "National cybersecurity competition for high school teams.", "url": "https://www.uscyberpatriot.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "first-robotics-scholarship", "name": "FIRST Robotics Scholarship Awards", "sponsor": "FIRST", "amount": 80000, "deadline": "2028-04-01", "category": "stem", "eligibility": "FIRST Robotics participants eligible for 80+ scholarships from partner universities.", "url": "https://www.firstinspires.org/robotics/frc/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "mit-think-scholarship", "name": "MIT THINK Scholars Program", "sponsor": "MIT", "amount": 1000, "deadline": "2027-12-15", "category": "stem", "eligibility": "Propose a STEM research project; winners receive funding, mentorship, and MIT visit.", "url": "https://think.mit.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ayn-rand-anthem", "name": "Ayn Rand Essay Contest: Anthem", "sponsor": "Ayn Rand Institute", "amount": 2000, "deadline": "2028-03-28", "category": "essay", "eligibility": "Essay on Ayn Rand's Anthem; 8th-12th graders.", "url": "https://www.aynrand.org/students/essay-contests", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "ayn-rand-fountainhead", "name": "Ayn Rand Essay Contest: The Fountainhead", "sponsor": "Ayn Rand Institute", "amount": 10000, "deadline": "2028-04-25", "category": "essay", "eligibility": "Essay on The Fountainhead; 11th-12th graders; first prize $10,000.", "url": "https://www.aynrand.org/students/essay-contests", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "signet-classics-essay", "name": "Signet Classics Student Scholarship Essay Contest", "sponsor": "Penguin Random House", "amount": 1000, "deadline": "2028-04-14", "category": "essay", "eligibility": "Essay on designated classic novel; juniors/seniors; five $1,000 awards.", "url": "https://www.penguinrandomhouse.com/signetclassics/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "dupont-essay", "name": "DuPont Challenge Science Essay Competition", "sponsor": "DuPont", "amount": 5000, "deadline": "2028-01-31", "category": "stem", "eligibility": "Essay on scientific discovery or innovation; grades 7-12; top prize $5,000.", "url": "https://thechallenge.dupont.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "veterans-united-scholarship", "name": "Veterans United Foundation Scholarship", "sponsor": "Veterans United Home Loans", "amount": 20000, "deadline": "2028-04-30", "category": "service", "eligibility": "Military-connected students; merit-based; essay on military service influence.", "url": "https://www.veteransunited.com/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "va-tech-honors", "name": "Virginia Tech Honors College Scholarship", "sponsor": "Virginia Tech", "amount": 10000, "deadline": "2027-12-01", "category": "university", "eligibility": "Top academics; Honors College admission; various named scholarships.", "url": "https://www.honors.vt.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "va-tech-calhoun", "name": "Virginia Tech Calhoun Discovery Program", "sponsor": "Virginia Tech", "amount": 20000, "deadline": "2028-01-15", "category": "state", "eligibility": "Honors enrichment with research focus; separate application; merit scholarship.", "url": "https://www.calhoun.vt.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "uva-college-merit", "name": "UVA College of Arts & Sciences Merit Scholarship", "sponsor": "University of Virginia", "amount": 15000, "deadline": "2028-01-05", "category": "university", "eligibility": "Various named merit scholarships; automatic consideration with admission.", "url": "https://college.as.virginia.edu/merit-scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gmu-honors", "name": "George Mason Honors College Scholarship", "sponsor": "George Mason University", "amount": 10000, "deadline": "2028-01-15", "category": "university", "eligibility": "Honors College applicants; top GPA/SAT; stackable with Presidential merit.", "url": "https://honors.gmu.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gmu-stem-accelerator", "name": "George Mason STEM Accelerator Scholarship", "sponsor": "George Mason University", "amount": 10000, "deadline": "2028-02-01", "category": "state", "eligibility": "STEM majors at Mason; merit-based; stackable with other Mason scholarships.", "url": "https://www.gmu.edu/admissions/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "jmu-honors", "name": "JMU Honors College Scholarship", "sponsor": "James Madison University", "amount": 6000, "deadline": "2028-01-15", "category": "university", "eligibility": "Honors College applicants; supplements Centennial award; separate application.", "url": "https://www.jmu.edu/honors/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "vcu-honors", "name": "VCU Honors College Scholarship", "sponsor": "Virginia Commonwealth University", "amount": 8000, "deadline": "2028-02-01", "category": "university", "eligibility": "Honors College admission; merit supplement to Presidential scholarship.", "url": "https://honors.vcu.edu/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "hampden-sydney-merit", "name": "Hampden-Sydney College Merit Scholarship", "sponsor": "Hampden-Sydney College", "amount": 40000, "deadline": "2028-02-01", "category": "university", "eligibility": "Merit awards for admitted students; competitive academic profile; men's college.", "url": "https://www.hsc.edu/admission/financial-aid/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "sweet-briar-merit", "name": "Sweet Briar College Merit Scholarship", "sponsor": "Sweet Briar College", "amount": 32000, "deadline": "2028-02-01", "category": "university", "eligibility": "Merit awards up to full tuition; women's college in VA.", "url": "https://sbc.edu/admission/merit-scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "roanoke-college-merit", "name": "Roanoke College Merit Scholarship", "sponsor": "Roanoke College", "amount": 30000, "deadline": "2028-02-01", "category": "university", "eligibility": "Merit awards $15K-$30K/year; auto-consideration with admission; 3.0+ GPA.", "url": "https://www.roanoke.edu/admission/financial_aid/scholarships", "renewable": "Yes", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "lynchburg-merit", "name": "University of Lynchburg Merit Scholarship", "sponsor": "University of Lynchburg", "amount": 25000, "deadline": "2028-02-01", "category": "university", "eligibility": "Auto-merit with admission; based on GPA and test scores; up to $25K/year.", "url": "https://www.lynchburg.edu/admission/financial-aid/scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "shenandoah-merit", "name": "Shenandoah University Merit Scholarship", "sponsor": "Shenandoah University", "amount": 20000, "deadline": "2028-02-01", "category": "university", "eligibility": "Auto-merit with admission; 3.0+ GPA; Winchester VA campus.", "url": "https://www.su.edu/admissions/financial-aid/scholarships/", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": true},
+  {"id": "richmond-merit", "name": "University of Richmond Richmond Scholars", "sponsor": "University of Richmond", "amount": 70000, "deadline": "2028-01-15", "category": "university", "eligibility": "Competitive merit scholarship; full or partial tuition; separate application.", "url": "https://www.richmond.edu/admission/financial-aid/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "washington-lee-johnson", "name": "W&L Johnson Scholarship", "sponsor": "Washington and Lee University", "amount": 200000, "deadline": "2027-12-01", "category": "university", "eligibility": "Full-ride merit scholarship; exceptional academics, leadership, character; interview.", "url": "https://www.wlu.edu/admission/financial-aid/scholarships/johnson-scholarship/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "fairfax-bar-assoc", "name": "Fairfax Bar Association Scholarship", "sponsor": "Fairfax Bar Association", "amount": 5000, "deadline": "2028-03-15", "category": "state", "eligibility": "Fairfax County senior; interest in law or public service.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "nova-parks-scholarship", "name": "NOVA Parks Scholarship", "sponsor": "Northern Virginia Regional Park Authority", "amount": 2500, "deadline": "2028-04-01", "category": "state", "eligibility": "NOVA resident; environmental science or parks/recreation interest.", "url": "https://www.novaparks.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "nvcc-pathway-scholarship", "name": "NOVA Community College Foundation Scholarship", "sponsor": "NOVA Community College Foundation", "amount": 5000, "deadline": "2028-04-01", "category": "university", "eligibility": "Planning to attend NOVA; merit-based; multiple named scholarships.", "url": "https://www.nvcc.edu/foundation/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "dulles-rotary", "name": "Dulles Area Rotary Club Scholarship", "sponsor": "Dulles South Rotary Club", "amount": 3000, "deadline": "2028-03-15", "category": "state", "eligibility": "Loudoun County senior; community service; academic achievement.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "tysons-chamber-scholarship", "name": "Tysons Regional Chamber of Commerce Scholarship", "sponsor": "Tysons Regional Chamber of Commerce", "amount": 2500, "deadline": "2028-04-01", "category": "state", "eligibility": "Fairfax County senior; interest in business or entrepreneurship.", "url": "https://tysonschamber.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "cfnova-scholarship", "name": "Community Foundation for Northern Virginia Scholarships", "sponsor": "Community Foundation for Northern Virginia", "amount": 5000, "deadline": "2028-03-15", "category": "state", "eligibility": "Northern Virginia resident; multiple named scholarships; merit and service.", "url": "https://www.cfnova.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gwcf-scholarship", "name": "Greater Washington Community Foundation Scholarship", "sponsor": "Greater Washington Community Foundation", "amount": 10000, "deadline": "2028-03-01", "category": "state", "eligibility": "DMV-area residents; multiple scholarship funds; varies by fund.", "url": "https://www.thecommunityfoundation.org/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "coolidge-scholarship", "name": "Coolidge Scholarship", "sponsor": "Calvin Coolidge Presidential Foundation", "amount": 200000, "deadline": "2028-01-20", "category": "national", "eligibility": "Full-ride to any accredited U.S. university; emphasis on public policy, economics, history.", "url": "https://coolidgescholars.org/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "optimist-oratorical", "name": "Optimist International Oratorical Contest", "sponsor": "Optimist International", "amount": 15000, "deadline": "2028-03-01", "category": "essay", "eligibility": "Speech contest; local -> regional -> national; theme announced annually; under age 18.", "url": "https://www.optimist.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "optimist-essay", "name": "Optimist International Essay Contest", "sponsor": "Optimist International", "amount": 5000, "deadline": "2028-02-15", "category": "essay", "eligibility": "Essay contest; under age 18; annual theme; local -> district -> national.", "url": "https://www.optimist.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "taco-bell-live-mas", "name": "Taco Bell Live Mas Scholarship", "sponsor": "Taco Bell Foundation", "amount": 25000, "deadline": "2028-01-10", "category": "essay", "eligibility": "Ages 16-26; passion-driven (no GPA or essay req); 2-minute video application.", "url": "https://www.tacobellfoundation.org/live-mas-scholarship/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "thiel-fellowship", "name": "Thiel Fellowship", "sponsor": "Thiel Foundation", "amount": 100000, "deadline": "2027-12-31", "category": "stem", "eligibility": "Under 23; $100K to pursue a startup or research project. Highly competitive.", "url": "https://thielfellowship.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "amazon-ai-scholarship", "name": "Amazon AI & ML Scholarship", "sponsor": "Amazon / Udacity", "amount": 5000, "deadline": "2028-03-15", "category": "stem", "eligibility": "Interest in AI/ML; underrepresented in tech; includes Udacity nanodegree + mentorship.", "url": "https://www.amazonfutureengineer.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "coca-cola-first-gen", "name": "Coca-Cola First Generation Scholarship", "sponsor": "Coca-Cola Scholars Foundation", "amount": 5000, "deadline": "2028-02-28", "category": "national", "eligibility": "First-generation college student; merit-based; strong extracurriculars.", "url": "https://www.coca-colascholarsfoundation.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "point-foundation", "name": "Point Foundation Scholarship", "sponsor": "Point Foundation", "amount": 28000, "deadline": "2028-01-28", "category": "service", "eligibility": "LGBTQ+ students; merit-based; strong academics and leadership; mentorship included.", "url": "https://pointfoundation.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "golden-door-scholars", "name": "Golden Door Scholars", "sponsor": "Golden Door Scholars", "amount": 30000, "deadline": "2028-01-31", "category": "national", "eligibility": "DACA or undocumented students; merit-based; strong academics and leadership.", "url": "https://www.goldendoorscholars.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "reagan-scholarship", "name": "Reagan Leadership Scholarship (GW University)", "sponsor": "George Washington University", "amount": 200000, "deadline": "2028-01-05", "category": "university", "eligibility": "Full-ride at GWU; exceptional leadership, academic achievement, community service.", "url": "https://www.gwu.edu/reagan-scholarship", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "gwu-presidential-merit", "name": "GWU Presidential Academic Scholarship", "sponsor": "George Washington University", "amount": 35000, "deadline": "2028-01-05", "category": "state", "eligibility": "Auto-merit with admission; top academics; $10K-$35K/year.", "url": "https://financialaid.gwu.edu/scholarships", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "catholic-u-merit", "name": "Catholic University of America Merit Scholarship", "sponsor": "Catholic University of America", "amount": 35000, "deadline": "2028-01-15", "category": "university", "eligibility": "Auto-merit with admission; $15K-$35K/year; DC campus.", "url": "https://www.catholic.edu/admission/financial-aid/scholarships/", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "american-u-merit", "name": "American University Merit Scholarship", "sponsor": "American University", "amount": 30000, "deadline": "2028-01-15", "category": "university", "eligibility": "Auto-merit with admission; competitive academic profile; DC campus.", "url": "https://www.american.edu/admissions/financial-aid/scholarships.cfm", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "howard-u-merit", "name": "Howard University Academic Merit Scholarship", "sponsor": "Howard University", "amount": 30000, "deadline": "2028-02-01", "category": "university", "eligibility": "Auto-merit with admission; 3.5+ GPA; DC HBCU.", "url": "https://www2.howard.edu/admission/scholarships", "renewable": "No", "minGPA": 3.5, "minSAT": 0, "requiresResident": true},
+  {"id": "umd-banneker-key", "name": "University of Maryland Banneker/Key Scholarship", "sponsor": "University of Maryland", "amount": 100000, "deadline": "2027-11-01", "category": "university", "eligibility": "UMD's top merit award; separate application; covers full cost of attendance for 4 years.", "url": "https://financialaid.umd.edu/types-aid/scholarships-and-grants", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "umd-merit", "name": "University of Maryland President's Scholarship", "sponsor": "University of Maryland", "amount": 12000, "deadline": "2028-01-20", "category": "university", "eligibility": "Auto-merit with admission; based on GPA and test scores; $4K-$12K/year.", "url": "https://financialaid.umd.edu/types-aid/scholarships-and-grants", "renewable": "Yes", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "key-club-scholarship", "name": "Key Club International Scholarship", "sponsor": "Kiwanis/Key Club International", "amount": 5000, "deadline": "2028-03-15", "category": "service", "eligibility": "Key Club member; strong service record; essay.", "url": "https://www.keyclub.org/resources/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "lions-club-scholarship", "name": "Lions Club Scholarship (Virginia)", "sponsor": "Lions Clubs International (local)", "amount": 3000, "deadline": "2028-04-01", "category": "state", "eligibility": "Contact local Lions Club; merit + service.", "url": "", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": true},
+  {"id": "eagle-scout-scholarship", "name": "NESA Eagle Scout Scholarship", "sponsor": "National Eagle Scout Association", "amount": 50000, "deadline": "2027-11-01", "category": "service", "eligibility": "Eagle Scout; strong academics and community service; NESA membership.", "url": "https://nesa.org/for-eagle-scouts/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "gold-award-scholarship", "name": "Girl Scout Gold Award Scholarship", "sponsor": "Girl Scouts of the USA", "amount": 10000, "deadline": "2028-02-01", "category": "service", "eligibility": "Gold Award recipient; various scholarships from partner organizations.", "url": "https://www.girlscouts.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "diamond-challenge", "name": "Diamond Challenge Entrepreneurship Competition", "sponsor": "University of Delaware", "amount": 10000, "deadline": "2028-01-17", "category": "national", "eligibility": "Teams pitch business or social venture; regional then national finals.", "url": "https://diamondchallenge.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "deca-scholarship", "name": "DECA Scholarship Awards", "sponsor": "DECA Inc.", "amount": 10000, "deadline": "2028-02-01", "category": "national", "eligibility": "DECA member; compete at ICDC; corporate-sponsored scholarships.", "url": "https://www.deca.org/high-school-programs/scholarships/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "fbla-scholarship", "name": "FBLA Scholarship Awards", "sponsor": "FBLA-PBL", "amount": 5000, "deadline": "2028-02-01", "category": "national", "eligibility": "FBLA member; compete at NLC; various scholarship awards.", "url": "https://www.fbla.org/divisions/fbla/fbla-awards/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "hsf-scholarship", "name": "Hispanic Scholarship Fund", "sponsor": "Hispanic Scholarship Fund", "amount": 5000, "deadline": "2028-02-15", "category": "national", "eligibility": "Hispanic heritage; 3.0+ GPA; plan to enroll full-time in college; merit-based.", "url": "https://www.hsf.net/scholarship", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "asian-pacific-fund", "name": "Asian & Pacific Islander American Scholarship Fund", "sponsor": "APIASF", "amount": 20000, "deadline": "2028-01-14", "category": "service", "eligibility": "Asian/Pacific Islander American; 2.7+ GPA; merit + community involvement.", "url": "https://apiascholars.org/", "renewable": "No", "minGPA": 2.7, "minSAT": 0, "requiresResident": false},
+  {"id": "aises-scholarship", "name": "AISES Scholarship (American Indian Science & Engineering)", "sponsor": "AISES", "amount": 10000, "deadline": "2028-04-15", "category": "stem", "eligibility": "American Indian/Alaska Native; STEM major interest; 3.0+ GPA.", "url": "https://www.aises.org/students/scholarships", "renewable": "No", "minGPA": 3.0, "minSAT": 0, "requiresResident": false},
+  {"id": "create-a-greeting-card", "name": "Create-A-Greeting-Card Scholarship", "sponsor": "The Gallery Collection", "amount": 10000, "deadline": "2028-03-01", "category": "essay", "eligibility": "Design a greeting card; U.S. high school/college student; first prize $10,000.", "url": "https://www.gallerycollection.com/greeting-cards-scholarship.htm", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "stuck-at-prom", "name": "Stuck at Prom Scholarship", "sponsor": "Duck Brand (ShurTech)", "amount": 10000, "deadline": "2028-05-31", "category": "essay", "eligibility": "Create prom attire from Duck Brand duct tape; most creative designs win.", "url": "https://stuckatprom.com/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "doe-stem-scholarship", "name": "Department of Energy STEM Scholarship", "sponsor": "U.S. Department of Energy", "amount": 50000, "deadline": "2028-01-15", "category": "stem", "eligibility": "STEM majors; various DOE lab internship and scholarship programs; U.S. citizen.", "url": "https://science.osti.gov/wdts", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "gl-scholarship", "name": "Generation Google Scholarship", "sponsor": "Google", "amount": 10000, "deadline": "2027-12-05", "category": "stem", "eligibility": "Underrepresented in tech; pursuing CS or related degree; strong academics.", "url": "https://buildyourfuture.withgoogle.com/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "microsoft-scholarship", "name": "Microsoft Scholarship Program", "sponsor": "Microsoft", "amount": 20000, "deadline": "2028-02-01", "category": "stem", "eligibility": "Pursuing CS, engineering, or related STEM degree; underrepresented in tech; merit-based.", "url": "https://www.microsoft.com/en-us/diversity/programs/scholarships", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false},
+  {"id": "lockheed-martin-vocatio", "name": "Lockheed Martin STEM Scholarship", "sponsor": "Lockheed Martin", "amount": 10000, "deadline": "2028-03-01", "category": "stem", "eligibility": "STEM major; U.S. citizen; 3.5+ GPA; interest in defense/aerospace.", "url": "https://www.lockheedmartin.com/en-us/who-we-are/communities/stem-education.html", "renewable": "No", "minGPA": 3.5, "minSAT": 0, "requiresResident": false},
+  {"id": "capture-the-flag", "name": "picoCTF / CMU Cybersecurity Scholarship", "sponsor": "Carnegie Mellon University", "amount": 5000, "deadline": "2028-03-31", "category": "stem", "eligibility": "Capture-the-flag cybersecurity competition; top performers receive scholarship recognition.", "url": "https://picoctf.org/", "renewable": "No", "minGPA": 0, "minSAT": 0, "requiresResident": false}
+];
+
+// ===== APP STATE =====
+let state = {
+  scholarships: [],
+  profile: {},
+  statuses: {},
+  notes: {},
+  theme: 'light',
+  editingId: null
+};
+
+// ===== INIT =====
+function init() {
+  loadState();
+  renderAll();
+  buildTimeline();
+}
+
+function loadState() {
+  const saved = localStorage.getItem('mst_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state.profile = parsed.profile || {};
+      state.statuses = parsed.statuses || {};
+      state.notes = parsed.notes || {};
+      state.theme = parsed.theme || 'light';
+      // Merge default + custom scholarships
+      const customIds = (parsed.customScholarships || []).map(s => s.id);
+      state.scholarships = [...DEFAULT_SCHOLARSHIPS];
+      // Add custom scholarships
+      if (parsed.customScholarships) {
+        state.scholarships.push(...parsed.customScholarships);
+      }
+    } catch (e) {
+      state.scholarships = [...DEFAULT_SCHOLARSHIPS];
+    }
+  } else {
+    state.scholarships = [...DEFAULT_SCHOLARSHIPS];
+  }
+  applyTheme();
+}
+
+function saveState() {
+  const custom = state.scholarships.filter(s => s.custom);
+  localStorage.setItem('mst_state', JSON.stringify({
+    profile: state.profile,
+    statuses: state.statuses,
+    notes: state.notes,
+    theme: state.theme,
+    customScholarships: custom
+  }));
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if (state.theme === 'dark') {
+    icon.textContent = '\u2600';
+    label.textContent = 'Light Mode';
+  } else {
+    icon.textContent = '\u263E';
+    label.textContent = 'Dark Mode';
+  }
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+}
+
+// ===== NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`[data-page="${page}"]`).classList.add('active');
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+  if (page === 'browse') renderBrowse();
+  if (page === 'kanban') renderKanban();
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'profile') loadProfileForm();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+
+// ===== RENDER ALL =====
+function renderAll() {
+  renderDashboard();
+  renderBrowse();
+  loadProfileForm();
+}
+
+// ===== ELIGIBILITY CHECKER =====
+function checkEligibility(sch) {
+  const p = state.profile;
+  if (!p.gpa && !p.sat && !p.psat) return { status: 'unknown', label: 'Fill Profile' };
+
+  let met = 0, total = 0, reasons = [];
+
+  // GPA check
+  if (sch.minGPA && sch.minGPA > 0) {
+    total++;
+    if (p.gpa && parseFloat(p.gpa) >= sch.minGPA) { met++; }
+    else { reasons.push(`GPA ${sch.minGPA}+ required`); }
+  }
+  // SAT check
+  if (sch.minSAT && sch.minSAT > 0) {
+    total++;
+    if (p.sat && parseInt(p.sat) >= sch.minSAT) { met++; }
+    else { reasons.push(`SAT ${sch.minSAT}+ required`); }
+  }
+  // PSAT check
+  if (sch.minPSAT && sch.minPSAT > 0) {
+    total++;
+    if (p.psat && parseInt(p.psat) >= sch.minPSAT) { met++; }
+    else { reasons.push(`PSAT ${sch.minPSAT}+ required`); }
+  }
+  // Residency check
+  if (sch.requiresResident) {
+    total++;
+    if (p.resident === 'yes') { met++; }
+    else { reasons.push('Virginia residency required'); }
+  }
+
+  if (total === 0) return { status: 'eligible', label: 'Likely Eligible', reasons: [] };
+  if (met === total) return { status: 'eligible', label: 'Eligible', reasons: [] };
+  if (met > 0) return { status: 'partial', label: 'Partial Match', reasons };
+  return { status: 'ineligible', label: 'Not Eligible', reasons };
+}
+
+// ===== DEADLINE HELPERS =====
+function daysUntil(dateStr) {
+  if (!dateStr) return 9999;
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  const d = new Date(dateStr + 'T00:00:00');
+  return Math.ceil((d - now) / (1000*60*60*24));
+}
+
+function deadlineUrgency(dateStr) {
+  const days = daysUntil(dateStr);
+  if (days < 0) return { class: 'tag-overdue', label: `${Math.abs(days)}d overdue`, cclass: 'urgent' };
+  if (days <= 14) return { class: 'tag-due-soon', label: `${days}d left`, cclass: 'urgent' };
+  if (days <= 60) return { class: 'tag-upcoming', label: `${days}d left`, cclass: 'soon' };
+  return { class: 'tag-far', label: `${days}d left`, cclass: 'ok' };
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return 'TBD';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function formatAmount(amt) {
+  if (!amt || amt === 0) return 'Varies';
+  return '$' + amt.toLocaleString();
+}
+
+function getStatus(id) { return state.statuses[id] || 'Not Started'; }
+
+// ===== DASHBOARD =====
+function renderDashboard() {
+  const schols = state.scholarships;
+  const totalValue = schols.reduce((s, sc) => s + (sc.amount || 0), 0);
+  const tracked = schols.filter(s => getStatus(s.id) !== 'Not Started').length;
+  const submitted = schols.filter(s => getStatus(s.id) === 'Submitted').length;
+  const awarded = schols.filter(s => getStatus(s.id) === 'Awarded');
+  const awardedValue = awarded.reduce((s, sc) => s + (sc.amount || 0), 0);
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="stat-value">${schols.length}</div><div class="stat-label">Total Scholarships</div></div>
+    <div class="stat-card"><div class="stat-value">${formatAmount(totalValue)}</div><div class="stat-label">Total Potential Value</div></div>
+    <div class="stat-card"><div class="stat-value">${submitted}</div><div class="stat-label">Submitted</div></div>
+    <div class="stat-card"><div class="stat-value">${formatAmount(awardedValue)}</div><div class="stat-label">Awards Won</div></div>
+  `;
+
+  // Progress
+  const total = schols.length;
+  const active = schols.filter(s => ['Researching','In Progress','Submitted','Awarded','Denied'].includes(getStatus(s.id))).length;
+  const pct = total > 0 ? Math.round((active / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${active} of ${total} started (${pct}%)`;
+
+  // Upcoming deadlines (next 5)
+  const upcoming = [...schols]
+    .filter(s => daysUntil(s.deadline) >= 0 && getStatus(s.id) !== 'Submitted' && getStatus(s.id) !== 'Awarded' && getStatus(s.id) !== 'Denied')
+    .sort((a,b) => daysUntil(a.deadline) - daysUntil(b.deadline))
+    .slice(0, 6);
+
+  if (upcoming.length === 0) {
+    document.getElementById('upcomingDeadlines').innerHTML = '<p class="text-sm text-muted">No upcoming deadlines.</p>';
+  } else {
+    document.getElementById('upcomingDeadlines').innerHTML = upcoming.map(s => {
+      const u = deadlineUrgency(s.deadline);
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <span style="font-weight:600;font-size:14px;">${esc(s.name)}</span>
+          <span class="tag ${u.class}" style="margin-left:8px;">${u.label}</span>
+        </div>
+        <span class="text-sm text-muted">${formatDate(s.deadline)}</span>
+      </div>`;
+    }).join('');
+  }
+}
+
+// ===== BROWSE SCHOLARSHIPS =====
+function renderBrowse() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const cat = document.getElementById('filterCategory').value;
+  const status = document.getElementById('filterStatus').value;
+  const sort = document.getElementById('filterSort').value;
+  const eligFilter = document.getElementById('filterEligibility').value;
+
+  let list = state.scholarships.filter(s => {
+    if (search && !s.name.toLowerCase().includes(search) && !s.sponsor.toLowerCase().includes(search) && !(s.eligibility||'').toLowerCase().includes(search)) return false;
+    if (cat && s.category !== cat) return false;
+    if (status && getStatus(s.id) !== status) return false;
+    if (eligFilter) {
+      const e = checkEligibility(s);
+      if (eligFilter === 'eligible' && e.status !== 'eligible') return false;
+      if (eligFilter === 'partial' && e.status !== 'partial') return false;
+      if (eligFilter === 'ineligible' && e.status !== 'ineligible') return false;
+    }
+    return true;
+  });
+
+  // Sort
+  list.sort((a, b) => {
+    if (sort === 'deadline') return daysUntil(a.deadline) - daysUntil(b.deadline);
+    if (sort === 'amount-desc') return (b.amount || 0) - (a.amount || 0);
+    if (sort === 'amount-asc') return (a.amount || 0) - (b.amount || 0);
+    if (sort === 'name') return a.name.localeCompare(b.name);
+    return 0;
+  });
+
+  document.getElementById('browseCount').textContent = `Showing ${list.length} of ${state.scholarships.length} scholarships`;
+
+  const grid = document.getElementById('scholarshipGrid');
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="card text-muted">No scholarships match your filters.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(s => {
+    const u = deadlineUrgency(s.deadline);
+    const st = getStatus(s.id);
+    const e = checkEligibility(s);
+    const eligClass = e.status === 'eligible' ? 'elig-yes' : e.status === 'partial' ? 'elig-partial' : e.status === 'ineligible' ? 'elig-no' : '';
+    const eligBadgeClass = e.status === 'eligible' ? 'yes' : e.status === 'partial' ? 'partial' : e.status === 'ineligible' ? 'no' : '';
+    const note = state.notes[s.id];
+
+    return `<div class="scholarship-card ${eligClass}">
+      ${e.status !== 'unknown' ? `<span class="elig-badge ${eligBadgeClass}">${e.label}</span>` : ''}
+      <div class="sch-name">${esc(s.name)}</div>
+      <div class="sch-sponsor">${esc(s.sponsor)}</div>
+      <div class="sch-details">
+        <span class="tag tag-amount">${formatAmount(s.amount)}</span>
+        <span class="tag ${u.class}"><span class="countdown ${u.cclass}">${u.label}</span> &middot; ${formatDate(s.deadline)}</span>
+        <span class="tag tag-category">${categoryLabel(s.category)}</span>
+        ${s.renewable === 'Yes' ? '<span class="tag tag-renewable">Renewable</span>' : ''}
+      </div>
+      <div class="text-sm text-muted">${esc(s.eligibility || '')}</div>
+      ${note ? `<div class="notes-preview">Note: ${esc(note.substring(0,80))}${note.length>80?'...':''}</div>` : ''}
+      <div class="sch-actions">
+        <select class="form-control" style="width:auto;padding:3px 8px;font-size:12px;" onchange="updateStatus('${s.id}',this.value)">
+          ${statusOptions(st)}
+        </select>
+        <button class="btn btn-sm" onclick="showDetail('${s.id}')">Details</button>
+        ${s.url ? `<a href="${esc(s.url)}" target="_blank" class="btn btn-sm">Website &#8599;</a>` : ''}
+        ${s.custom ? `<button class="btn btn-sm btn-danger" onclick="deleteScholarship('${s.id}')">Delete</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function categoryLabel(cat) {
+  const labels = { national: 'National', state: 'Virginia', university: 'University', stem: 'STEM', service: 'Service', essay: 'Essay' };
+  return labels[cat] || cat;
+}
+
+function statusOptions(current) {
+  const opts = ['Not Started','Researching','In Progress','Submitted','Awarded','Denied'];
+  return opts.map(o => `<option value="${o}" ${o===current?'selected':''}>${o}</option>`).join('');
+}
+
+function updateStatus(id, status) {
+  state.statuses[id] = status;
+  saveState();
+  renderDashboard();
+}
+
+// ===== DETAIL MODAL =====
+function showDetail(id) {
+  const s = state.scholarships.find(sc => sc.id === id);
+  if (!s) return;
+  state.editingId = id;
+  const e = checkEligibility(s);
+  const st = getStatus(id);
+  const u = deadlineUrgency(s.deadline);
+
+  document.getElementById('modalTitle').textContent = s.name;
+  document.getElementById('modalBody').innerHTML = `
+    <table style="width:100%;font-size:14px;border-collapse:collapse;">
+      <tr><td style="padding:6px 12px 6px 0;font-weight:600;white-space:nowrap;vertical-align:top;">Sponsor</td><td style="padding:6px 0;">${esc(s.sponsor)}</td></tr>
+      <tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Amount</td><td style="padding:6px 0;">${formatAmount(s.amount)} ${s.renewable === 'Yes' ? '(Renewable)' : '(One-time)'}</td></tr>
+      <tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Deadline</td><td style="padding:6px 0;">${formatDate(s.deadline)} <span class="tag ${u.class}" style="margin-left:4px;">${u.label}</span></td></tr>
+      <tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Category</td><td style="padding:6px 0;">${categoryLabel(s.category)}</td></tr>
+      <tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Eligibility</td><td style="padding:6px 0;">${esc(s.eligibility || 'N/A')}</td></tr>
+      ${s.minGPA ? `<tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Min GPA</td><td style="padding:6px 0;">${s.minGPA}</td></tr>` : ''}
+      ${s.minSAT ? `<tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Min SAT</td><td style="padding:6px 0;">${s.minSAT}</td></tr>` : ''}
+      ${s.minPSAT ? `<tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Min PSAT</td><td style="padding:6px 0;">${s.minPSAT}</td></tr>` : ''}
+      ${s.url ? `<tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Website</td><td style="padding:6px 0;"><a href="${esc(s.url)}" target="_blank">${esc(s.url)}</a></td></tr>` : ''}
+      <tr><td style="padding:6px 12px 6px 0;font-weight:600;vertical-align:top;">Your Match</td><td style="padding:6px 0;">
+        <span class="elig-badge ${e.status === 'eligible' ? 'yes' : e.status === 'partial' ? 'partial' : e.status === 'ineligible' ? 'no' : ''}" style="position:static;">${e.label}</span>
+        ${e.reasons && e.reasons.length > 0 ? '<br><span class="text-sm text-muted">' + e.reasons.join(', ') + '</span>' : ''}
+      </td></tr>
+    </table>
+    <div class="form-group mt-16">
+      <label>Status</label>
+      <select class="form-control" id="detailStatus">${statusOptions(st)}</select>
+    </div>
+    <div class="form-group">
+      <label>Personal Notes</label>
+      <textarea class="form-control" id="detailNotes" rows="3" placeholder="Add your notes here...">${esc(state.notes[id] || '')}</textarea>
+    </div>
+  `;
+  document.getElementById('modalFooter').innerHTML = `
+    <button class="btn" onclick="closeModal('detailModal')">Cancel</button>
+    <button class="btn btn-gold" onclick="saveDetail()">Save Changes</button>
+  `;
+  openModal('detailModal');
+}
+
+function saveDetail() {
+  const id = state.editingId;
+  if (!id) return;
+  state.statuses[id] = document.getElementById('detailStatus').value;
+  state.notes[id] = document.getElementById('detailNotes').value;
+  saveState();
+  closeModal('detailModal');
+  renderBrowse();
+  renderDashboard();
+}
+
+// ===== ADD CUSTOM SCHOLARSHIP =====
+function showAddModal() {
+  document.getElementById('addModalTitle').textContent = 'Add Custom Scholarship';
+  document.getElementById('addName').value = '';
+  document.getElementById('addSponsor').value = '';
+  document.getElementById('addAmount').value = '';
+  document.getElementById('addDeadline').value = '';
+  document.getElementById('addCategory').value = 'national';
+  document.getElementById('addRenewable').value = 'No';
+  document.getElementById('addEligibility').value = '';
+  document.getElementById('addURL').value = '';
+  document.getElementById('addMinGPA').value = '';
+  document.getElementById('addMinSAT').value = '';
+  openModal('addModal');
+}
+
+function saveCustomScholarship() {
+  const name = document.getElementById('addName').value.trim();
+  if (!name) { alert('Please enter a scholarship name.'); return; }
+
+  const id = 'custom-' + Date.now();
+  const sch = {
+    id, name,
+    sponsor: document.getElementById('addSponsor').value.trim() || 'Custom',
+    amount: parseInt(document.getElementById('addAmount').value) || 0,
+    deadline: document.getElementById('addDeadline').value || '',
+    category: document.getElementById('addCategory').value,
+    renewable: document.getElementById('addRenewable').value,
+    eligibility: document.getElementById('addEligibility').value.trim(),
+    url: document.getElementById('addURL').value.trim(),
+    minGPA: parseFloat(document.getElementById('addMinGPA').value) || 0,
+    minSAT: parseInt(document.getElementById('addMinSAT').value) || 0,
+    requiresResident: false,
+    custom: true
+  };
+
+  state.scholarships.push(sch);
+  saveState();
+  closeModal('addModal');
+  renderBrowse();
+  renderDashboard();
+}
+
+function deleteScholarship(id) {
+  if (!confirm('Delete this scholarship?')) return;
+  state.scholarships = state.scholarships.filter(s => s.id !== id);
+  delete state.statuses[id];
+  delete state.notes[id];
+  saveState();
+  renderBrowse();
+  renderDashboard();
+}
+
+// ===== KANBAN BOARD =====
+function renderKanban() {
+  const columns = [
+    { key: 'Not Started', label: 'Not Started', color: 'var(--text-muted)' },
+    { key: 'Researching', label: 'Researching', color: 'var(--info)' },
+    { key: 'In Progress', label: 'In Progress', color: 'var(--warning)' },
+    { key: 'Submitted', label: 'Submitted', color: 'var(--success)' },
+    { key: 'Awarded', label: 'Awarded', color: '#16a34a' },
+    { key: 'Denied', label: 'Denied', color: 'var(--danger)' }
+  ];
+
+  const board = document.getElementById('kanbanBoard');
+  board.innerHTML = columns.map(col => {
+    const items = state.scholarships.filter(s => getStatus(s.id) === col.key);
+    return `<div class="kanban-col">
+      <div class="kanban-col-title" style="color:${col.color};border-bottom-color:${col.color};">
+        ${col.label} (${items.length})
+      </div>
+      ${items.length === 0 ? '<div class="text-sm text-muted" style="text-align:center;padding:16px;">No items</div>' : ''}
+      ${items.map(s => `<div class="kanban-item" onclick="showDetail('${s.id}')">
+        <div style="font-weight:600;margin-bottom:4px;">${esc(s.name)}</div>
+        <div class="ki-amount">${formatAmount(s.amount)}</div>
+        <div class="text-sm text-muted">${formatDate(s.deadline)}</div>
+      </div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+// ===== PROFILE =====
+function loadProfileForm() {
+  const p = state.profile;
+  document.getElementById('profGPA').value = p.gpa || '';
+  document.getElementById('profGPAW').value = p.gpaW || '';
+  document.getElementById('profSAT').value = p.sat || '';
+  document.getElementById('profACT').value = p.act || '';
+  document.getElementById('profPSAT').value = p.psat || '';
+  document.getElementById('profRank').value = p.rank || '';
+  document.getElementById('profResident').value = p.resident || '';
+  document.getElementById('profMajor').value = p.major || '';
+  document.getElementById('profExtras').value = p.extras || '';
+  document.getElementById('profService').value = p.service || '';
+}
+
+function saveProfile() {
+  state.profile = {
+    gpa: document.getElementById('profGPA').value,
+    gpaW: document.getElementById('profGPAW').value,
+    sat: document.getElementById('profSAT').value,
+    act: document.getElementById('profACT').value,
+    psat: document.getElementById('profPSAT').value,
+    rank: document.getElementById('profRank').value,
+    resident: document.getElementById('profResident').value,
+    major: document.getElementById('profMajor').value,
+    extras: document.getElementById('profExtras').value,
+    service: document.getElementById('profService').value
+  };
+  saveState();
+  document.getElementById('profileSaveMsg').textContent = 'Profile saved!';
+  setTimeout(() => document.getElementById('profileSaveMsg').textContent = '', 2000);
+  renderBrowse();
+  renderDashboard();
+}
+
+// ===== TIMELINE =====
+function buildTimeline() {
+  const now = new Date();
+  const items = [
+    {
+      period: 'Sophomore Year (2025-2026)',
+      status: now >= new Date('2025-08-01') && now < new Date('2026-06-15') ? 'current' : (now >= new Date('2026-06-15') ? 'past' : ''),
+      tasks: [
+        'Take challenging courses (AP/IB/DE) to build GPA',
+        'Begin exploring extracurricular leadership roles',
+        'Take the PSAT 10 for practice',
+        'Start a community service log — track hours',
+        'Research scholarship types and requirements',
+        'Build a resume of activities and achievements'
+      ]
+    },
+    {
+      period: 'Summer Before Junior Year (2026)',
+      status: now >= new Date('2026-06-15') && now < new Date('2026-08-25') ? 'current' : (now >= new Date('2026-08-25') ? 'past' : ''),
+      tasks: [
+        'Attend summer programs or internships',
+        'Begin SAT/ACT prep',
+        'Start college list research',
+        'Look for early scholarship opportunities',
+        'Begin STEM or passion projects (for Davidson, Regeneron, etc.)'
+      ]
+    },
+    {
+      period: 'Junior Year — Fall (Sep-Dec 2026)',
+      status: now >= new Date('2026-09-01') && now < new Date('2027-01-01') ? 'current' : (now >= new Date('2027-01-01') ? 'past' : ''),
+      tasks: [
+        'Take the PSAT/NMSQT in October (National Merit qualifying)',
+        'Continue AP/IB courses for GPA strength',
+        'Take SAT or ACT for the first time',
+        'Deepen extracurricular involvement and leadership',
+        'Request teacher recommendation letters early'
+      ]
+    },
+    {
+      period: 'Junior Year — Spring (Jan-Jun 2027)',
+      status: now >= new Date('2027-01-01') && now < new Date('2027-06-15') ? 'current' : (now >= new Date('2027-06-15') ? 'past' : ''),
+      tasks: [
+        'Retake SAT/ACT if needed',
+        'National Merit semifinalist notifications (if applicable)',
+        'Research and bookmark target scholarships in this tracker',
+        'Begin drafting common scholarship essays',
+        'Finalize college list and visit campuses',
+        'Apply for QuestBridge College Prep Scholars (if applicable)'
+      ]
+    },
+    {
+      period: 'Summer Before Senior Year (2027)',
+      status: now >= new Date('2027-06-15') && now < new Date('2027-08-25') ? 'current' : (now >= new Date('2027-08-25') ? 'past' : ''),
+      tasks: [
+        'Write and polish scholarship essays',
+        'Prepare application materials: transcripts, letters, resume',
+        'Begin applications with early deadlines (Gates, QuestBridge, Cameron)',
+        'Finalize SAT/ACT scores — last chance to test',
+        'Update this tracker with all target scholarships'
+      ]
+    },
+    {
+      period: 'Senior Year — Fall (Sep-Dec 2027)',
+      status: now >= new Date('2027-09-01') && now < new Date('2028-01-01') ? 'current' : (now >= new Date('2028-01-01') ? 'past' : ''),
+      tasks: [
+        'Submit early scholarship applications (Sep-Nov deadlines)',
+        'Submit college applications (EA/ED by Nov 1, regular by Jan 1)',
+        'Complete FAFSA and CSS Profile (opens Oct 1)',
+        'National Merit finalist application due',
+        'Apply for Coca-Cola, Elks, Jack Kent Cooke, Dell, Ron Brown',
+        'University auto-merit: submit apps to VA schools by deadlines'
+      ]
+    },
+    {
+      period: 'Senior Year — Spring (Jan-May 2028)',
+      status: now >= new Date('2028-01-01') && now < new Date('2028-06-01') ? 'current' : (now >= new Date('2028-06-01') ? 'past' : ''),
+      tasks: [
+        'Submit remaining scholarship applications (Jan-Mar deadlines)',
+        'Apply for VSGC, SCHEV, Virginia DAR, and state-specific awards',
+        'Compare financial aid and scholarship offers',
+        'Accept awards and commit to a college by May 1',
+        'Send thank-you notes to scholarship sponsors',
+        'Notify all schools of your final decision'
+      ]
+    },
+    {
+      period: 'Summer 2028 — College Prep',
+      status: now >= new Date('2028-06-01') && now < new Date('2028-09-01') ? 'current' : (now >= new Date('2028-09-01') ? 'past' : ''),
+      tasks: [
+        'Complete scholarship acceptance paperwork',
+        'Attend orientation and register for classes',
+        'Look for additional freshman-year scholarships',
+        'Maintain GPA requirements for renewable scholarships'
+      ]
+    }
+  ];
+
+  document.getElementById('timelineContent').innerHTML = items.map(item =>
+    `<div class="timeline-item ${item.status}">
+      <div class="timeline-period">${item.period}</div>
+      <ul class="timeline-tasks">${item.tasks.map(t => `<li>${t}</li>`).join('')}</ul>
+    </div>`
+  ).join('');
+}
+
+// ===== EXPORT =====
+function showExportModal() { openModal('exportModal'); }
+
+function exportCSV() {
+  const headers = ['Name','Sponsor','Amount','Deadline','Category','Renewable','Status','Eligibility','Website','Notes'];
+  const rows = state.scholarships.map(s => [
+    s.name, s.sponsor, s.amount || '', s.deadline || '', categoryLabel(s.category),
+    s.renewable || 'No', getStatus(s.id), (s.eligibility || '').replace(/"/g, '""'),
+    s.url || '', (state.notes[s.id] || '').replace(/"/g, '""')
+  ]);
+
+  let csv = headers.join(',') + '\n';
+  rows.forEach(r => {
+    csv += r.map(v => `"${v}"`).join(',') + '\n';
+  });
+
+  downloadFile('scholarships_class2028.csv', csv, 'text/csv');
+}
+
+function exportJSON() {
+  const data = {
+    exportDate: new Date().toISOString(),
+    version: '1.0',
+    profile: state.profile,
+    statuses: state.statuses,
+    notes: state.notes,
+    theme: state.theme,
+    customScholarships: state.scholarships.filter(s => s.custom)
+  };
+  downloadFile('scholarship_backup.json', JSON.stringify(data, null, 2), 'application/json');
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.version) { alert('Invalid backup file.'); return; }
+      if (!confirm('This will replace your current data. Continue?')) return;
+      state.profile = data.profile || {};
+      state.statuses = data.statuses || {};
+      state.notes = data.notes || {};
+      state.theme = data.theme || 'light';
+      // Restore custom scholarships
+      state.scholarships = [...DEFAULT_SCHOLARSHIPS];
+      if (data.customScholarships) {
+        state.scholarships.push(...data.customScholarships);
+      }
+      saveState();
+      applyTheme();
+      renderAll();
+      renderKanban();
+      loadProfileForm();
+      alert('Data restored successfully!');
+    } catch (err) {
+      alert('Error reading file: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function downloadFile(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ===== MODAL HELPERS =====
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+});
+
+// Close modal on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+  }
+});
+
+// ===== UTILITY =====
+function esc(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ===== LAUNCH =====
+init();
+</script>
+</body>
+</html>
