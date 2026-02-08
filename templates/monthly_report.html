@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scholarship Monthly Summary — {{ month_label }}</title>
+<style>
+  @page { size: letter; margin: 0.6in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10pt; color: #1a1a2e; line-height: 1.4; }
+  h1 { font-size: 16pt; color: #1b2a4a; margin-bottom: 4px; }
+  h2 { font-size: 12pt; color: #1b2a4a; margin: 14px 0 6px 0; border-bottom: 2px solid #c5a24d; padding-bottom: 2px; }
+  .subtitle { font-size: 9pt; color: #6b7280; margin-bottom: 12px; }
+  .stats { display: flex; gap: 12px; margin-bottom: 12px; }
+  .stat-box { flex: 1; background: #f4f5f7; border-radius: 6px; padding: 8px 10px; text-align: center; }
+  .stat-box .val { font-size: 18pt; font-weight: 700; color: #1b2a4a; }
+  .stat-box .lbl { font-size: 8pt; color: #6b7280; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-bottom: 10px; }
+  th { background: #1b2a4a; color: #fff; padding: 4px 6px; text-align: left; font-weight: 600; }
+  td { padding: 4px 6px; border-bottom: 1px solid #d1d5db; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .tag { display: inline-block; padding: 1px 5px; border-radius: 8px; font-size: 7.5pt; font-weight: 600; margin-right: 3px; }
+  .tag-urgent { background: #fee2e2; color: #991b1b; }
+  .tag-soon { background: #ffedd5; color: #9a3412; }
+  .tag-ok { background: #d1fae5; color: #065f46; }
+  .footer { margin-top: 16px; font-size: 8pt; color: #9ca3af; text-align: center; }
+  .section-empty { font-size: 9pt; color: #6b7280; font-style: italic; padding: 6px 0; }
+</style>
+</head>
+<body>
+<h1>🎓 Merit Scholarship Tracker — Monthly Summary</h1>
+<div class="subtitle">{{ month_label }} · Class of {{ profile.grad_year }} · {{ profile.state }}/{{ profile.region }} · Generated {{ generated_date }}</div>
+
+<div class="stats">
+  <div class="stat-box"><div class="val">{{ total_count }}</div><div class="lbl">Total Tracked</div></div>
+  <div class="stat-box"><div class="val">{{ due_30 }}</div><div class="lbl">Due ≤30 Days</div></div>
+  <div class="stat-box"><div class="val">{{ submitted_count }}</div><div class="lbl">Submitted</div></div>
+  <div class="stat-box"><div class="val">{{ won_count }}</div><div class="lbl">Won</div></div>
+  <div class="stat-box"><div class="val">${{ won_value|default('0') }}</div><div class="lbl">Awards Total</div></div>
+</div>
+
+<h2>🎯 Top Targets This Month</h2>
+{% if top_targets %}
+<table>
+  <tr><th>Scholarship</th><th>Deadline</th><th>Days</th><th>Award</th><th>Status</th><th>Next Action</th></tr>
+  {% for item in top_targets %}
+  <tr>
+    <td><strong>{{ item.name }}</strong><br><span style="color:#6b7280;">{{ item.provider }}</span></td>
+    <td>{{ item.deadline }}</td>
+    <td>
+      {% if item.days_left is not none %}
+        {% if item.days_left <= 7 %}<span class="tag tag-urgent">{{ item.days_left }}d</span>
+        {% elif item.days_left <= 30 %}<span class="tag tag-soon">{{ item.days_left }}d</span>
+        {% else %}<span class="tag tag-ok">{{ item.days_left }}d</span>{% endif %}
+      {% else %}—{% endif %}
+    </td>
+    <td>{{ item.award }}</td>
+    <td>{{ item.status }}</td>
+    <td>{{ item.next_action }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="section-empty">No upcoming targets this month.</div>
+{% endif %}
+
+<h2>📝 Essays Due This Month</h2>
+{% if essays_due %}
+<table>
+  <tr><th>Scholarship</th><th>Essay Prompt</th><th>Words</th><th>Deadline</th></tr>
+  {% for item in essays_due %}
+  <tr>
+    <td>{{ item.name }}</td>
+    <td>{{ item.prompt }}</td>
+    <td>{{ item.word_count or '—' }}</td>
+    <td>{{ item.deadline }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="section-empty">No essays due this month.</div>
+{% endif %}
+
+<h2>✉️ Pending Recommendations</h2>
+{% if pending_recs %}
+<table>
+  <tr><th>Scholarship</th><th>Recs Needed</th><th>Deadline</th></tr>
+  {% for item in pending_recs %}
+  <tr>
+    <td>{{ item.name }}</td>
+    <td>{{ item.recs_count }}</td>
+    <td>{{ item.deadline }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="section-empty">No pending recommendation requests.</div>
+{% endif %}
+
+<h2>📅 All Upcoming Deadlines (Next 60 Days)</h2>
+{% if upcoming %}
+<table>
+  <tr><th>Deadline</th><th>Scholarship</th><th>Award</th><th>Status</th></tr>
+  {% for item in upcoming %}
+  <tr>
+    <td>{{ item.deadline }}</td>
+    <td>{{ item.name }}</td>
+    <td>{{ item.award }}</td>
+    <td>{{ item.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="section-empty">No deadlines in the next 60 days.</div>
+{% endif %}
+
+<div class="footer">Merit Scholarship Tracker · Class of {{ profile.grad_year }} · Generated {{ generated_date }}</div>
+</body>
+</html>

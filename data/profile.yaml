@@ -1,0 +1,11 @@
+grad_year: 2028
+state: VA
+region: DMV
+merit_only: true
+preferred_tags:
+  - STEM
+  - leadership
+  - service
+max_essays_per_month: 4
+min_award_usd: 500
+time_budget_hours_per_week: 5
